@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camelot</title>
+<meta name="claude:search" content="Camelot is a student-shift marketplace website in Uzbek, Russian and English, with a language switch at the top. Businesses post short paid shifts and verified university students browse them, read each shift's requirements and phone number, reserve a place and choose how they want to be paid. People sign up by email as a student or a business owner; students reserve shifts and businesses post them, on one shared board. Students and businesses rate each other with stars and short reviews. Students can save shifts and see an earnings history. A profile sidebar shows the person's photo, rating, stats and options to edit the profile or delete the account. It includes filters, a form to post a shift, a student profile, how it works, trust and safety, pricing and FAQ. Teal and coral startup design, like a job board or gig app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08171c);
+--ink:light-dark(#0c1f26,#e9f4f3);
+--soft:light-dark(#4a5f66,#a9c2c4);
+--teal:#0e5e74;--tealx:light-dark(#0e5e74,#0d4555);
+--turq:#22b3a6;--coral:#ff6b4a;
+--pale:light-dark(#e8f6f4,#0f2a31);
+--card:light-dark(#ffffff,#102a31);
+--field:light-dark(#ffffff,#0b2127);
+--line:light-dark(#d5e7e5,#21434b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.08;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(30px,4.8vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3.3vw,38px);font-weight:700}
+h3{font-size:18px;font-weight:600;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:62ch}
+.head{max-width:780px;margin-bottom:clamp(24px,3.5vw,40px)}
+.head .lead{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:800 15px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--teal);color:#fff;text-align:center}
+.btn.p{background:var(--coral);color:#1a0a05}
+.btn.g{background:transparent;border-color:currentColor;color:inherit}
+.btn.s{min-height:44px;padding:0 16px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:0 12px;width:100%}
+textarea{padding:10px 12px;min-height:90px;resize:vertical}
+label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+label.f em{font-style:normal;font-weight:500;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Unbounded,sans-serif;text-decoration:none}
+.logo svg{width:30px;height:30px;flex:none}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:700;font-size:15px}
+nav ul a{text-decoration:none;color:var(--soft);white-space:nowrap}nav ul a:hover{color:var(--ink)}
+.lang{display:flex;gap:2px;padding:3px;border:2px solid var(--line);border-radius:999px;flex:none}
+.lang button{min-height:40px;min-width:44px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--soft);font:800 14px Manrope,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--teal);color:#fff}
+.navb{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:220px;padding:0 14px 0 6px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Manrope,sans-serif;cursor:pointer}
+.chip i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--coral);color:#1a0a05;font-style:normal}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1180px){nav ul{display:none}.lang{margin-left:auto}}
+@media(max-width:640px){.navb .g{display:none}.chip span{display:none}.chip{padding:0 4px}}
+@media(max-width:480px){.logo .lt{display:none}nav .wrap{gap:8px}}
+.gate{display:grid;gap:12px;padding:16px;border:2px dashed var(--line);border-radius:18px}
+.gate p{color:var(--soft)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:2px solid var(--line);border-radius:999px}
+.tabs button{min-height:40px;border:0;border-radius:999px;background:none;color:var(--soft);font:800 14px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#fff}
+.acc{display:grid;gap:6px;background:var(--pale);border-radius:16px;padding:14px}
+
+/* hero */
+.hero{background:var(--tealx);color:#f2fbfa;padding-bottom:clamp(28px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .lead{color:#c9ebe8;margin-top:16px}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{flex:1 1 140px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 18px}
+.stat b{display:block;font:700 clamp(28px,3.4vw,38px)/1 Unbounded,sans-serif;color:#fff}
+.stat span{font-size:14px;color:#c9ebe8}
+.stat.hot b{color:var(--coral)}
+.filters{margin-top:clamp(22px,3vw,32px);background:#fff;color:#0c1f26;border-radius:22px;padding:12px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.filters input,.filters select{background:#fff;color:#0c1f26;border-color:#d5e7e5}
+@media(max-width:860px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters #q{grid-column:1/-1}}
+
+/* board */
+.board .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.board .top h2{font-size:clamp(22px,2.6vw,30px)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
+.cats button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
+.job{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.job.mine{border-color:var(--turq)}
+.job .t{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.job h3{font-size:17px}
+.job .biz{color:var(--soft);font-size:14px;margin-top:4px}
+.tag{flex:none;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--pale);color:var(--ink);max-width:45%;text-align:center}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;font-size:14px}
+.meta div{display:grid}
+.meta small{font-size:12.5px;color:var(--soft);font-weight:600}
+.meta b{font-weight:800}
+.pay b{color:var(--coral);font-size:17px}
+.req{margin:0;padding:12px 14px;list-style:none;background:var(--pale);border-radius:14px;font-size:14px;display:grid;gap:4px}
+.req li{padding-left:20px;position:relative}
+.req li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--turq)}
+.spots{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--soft)}
+.spots i{flex:1;height:8px;border-radius:8px;background:var(--pale);overflow:hidden;display:block;min-width:40px}
+.spots i span{display:block;height:100%;background:var(--turq)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.acts .call{font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);text-decoration:none}
+.acts .call svg{width:16px;height:16px}
+.acts .btn.p{margin-left:auto}
+.booked{font-size:14px;font-weight:800;color:var(--turq);margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:24px;color:var(--soft)}
+.sample{margin-top:16px}
+
+/* my area */
+.mine-band{background:var(--pale)}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;align-items:start}
+.mecols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.sb{background:var(--card);padding:22px;display:grid;gap:14px;align-content:start;position:fixed;z-index:19;top:65px;bottom:0;left:0;width:min(320px,88vw);overflow-y:auto;overscroll-behavior:contain;border-radius:0 24px 24px 0;border-right:1px solid var(--line);box-shadow:8px 0 30px rgba(0,0,0,.18);transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s}
+.sb.open{transform:none;visibility:visible}
+.sbback{position:fixed;z-index:18;inset:65px 0 0 0;background:rgba(10,20,30,.45)}
+.menu{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.menu svg{width:20px;height:20px}
+@media(min-width:1280px){.sb{transform:none;visibility:visible;width:290px;border-radius:0;box-shadow:none}.menu,.sbback{display:none!important}body>header,body>section,body>footer{margin-left:290px}}
+@media(prefers-reduced-motion:reduce){.sb{transition:none}}
+.av{width:96px;height:96px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 38px Unbounded,sans-serif;overflow:hidden;border:3px solid var(--pale)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.who{display:grid;gap:4px}
+.who b{font:700 18px Unbounded,sans-serif;line-height:1.2;overflow-wrap:anywhere}
+.who .tag{justify-self:start;max-width:none}
+.who .note{overflow-wrap:anywhere}
+.sbp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lnk{min-height:44px;background:none;border:0;padding:0 4px;color:var(--soft);text-decoration:underline;font:700 14px Manrope,sans-serif;cursor:pointer}
+.sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.sbs div{background:var(--pale);border-radius:14px;padding:10px 12px}
+.sbs b{display:block;font:700 17px Unbounded,sans-serif;overflow-wrap:anywhere}
+.sbs span{font-size:12.5px;color:var(--soft)}
+.vf{font-size:13px;font-weight:700;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--coral) 14%,var(--card))}
+.sbn{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.sbn a,.sbn button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:none;color:var(--ink);font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;text-align:left;width:100%}
+.sbn a:hover,.sbn button:hover{background:var(--pale)}
+.sbn em{font-style:normal;font-size:13px;min-width:26px;text-align:center;padding:2px 8px;border-radius:999px;background:var(--pale);color:var(--ink)}
+.danger{color:light-dark(#c2361a,#ff8a70)!important}
+.btn.d{background:light-dark(#c2361a,#ff8a70);color:light-dark(#fff,#1a0a05)}
+.sv{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);font:800 14px Manrope,sans-serif;cursor:pointer}
+.sv svg{width:16px;height:16px}
+.sv[aria-pressed=true]{border-color:var(--coral);color:var(--coral)}
+.sv[aria-pressed=true] svg path{fill:currentColor}
+.svbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px;padding:10px 14px;border-radius:14px;background:var(--pale);font-weight:700;font-size:14px}
+.svbar button{min-height:44px;background:none;border:0;color:var(--teal);text-decoration:underline;font:800 14px Manrope,sans-serif;cursor:pointer}
+.earn{display:grid;gap:8px}
+.earn .tot{display:flex;flex-wrap:wrap;gap:6px 16px}
+.earn .tot b{display:block;font:700 17px Unbounded,sans-serif}
+.earn .tot span{font-size:12.5px;color:var(--soft)}
+.stars{color:var(--coral);font-weight:800;white-space:nowrap;letter-spacing:1px}
+.res .rl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.res .rl button{margin-top:0}
+.rvbox{display:grid;gap:8px}
+.rvbox .sum{display:flex;align-items:baseline;gap:8px;background:none;padding:0}
+.rvbox .sum b{font:700 22px Unbounded,sans-serif}
+.rvlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rvlist li{background:var(--pale);border-radius:12px;padding:10px 12px;font-size:14px;display:grid;gap:2px}
+.rvlist small{color:var(--soft)}
+.stpick{display:flex;gap:4px}
+.stpick button{width:48px;height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--soft);font-size:24px;cursor:pointer;line-height:1}
+.stpick button.on{color:var(--coral);border-color:var(--coral)}
+.chip img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:14px}
+.panel h3{font-size:20px}
+.panel form{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row3>:first-child{grid-column:1/-1}}
+.res{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.res li{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:4px;font-size:14px}
+.res li b{font-size:15px}
+.res .code{font:700 13px Unbounded,sans-serif;color:var(--coral)}
+.res button{justify-self:start;margin-top:4px;min-height:44px;background:none;border:0;color:var(--soft);text-decoration:underline;font:700 14px Manrope,sans-serif;cursor:pointer;padding:0}
+.msg{font-size:14px;font-weight:700;color:var(--turq);min-height:1.2em}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+.days input{position:absolute;opacity:0;width:1px;height:1px}
+.days label:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.days label:has(input:focus-visible){outline:3px solid var(--turq);outline-offset:2px}
+
+/* how */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,28px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--pale);border-radius:28px;padding:clamp(22px,3vw,34px)}
+.side h3{font-size:21px}
+.steps{list-style:none;margin:18px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.steps li::before{content:"";width:14px;height:14px;margin-top:5px;border-radius:50%;border:3px solid var(--turq)}
+.steps li:last-child::before{background:var(--coral);border-color:var(--coral)}
+.steps b{display:block}
+.steps span{color:var(--soft)}
+
+.trust{background:var(--teal);color:#f2fbfa}
+.trust .lead{color:#c9ebe8}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+.tc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px}
+.tc svg{width:34px;height:34px;margin-bottom:12px}
+.tc p{color:#c9ebe8;margin-top:6px}
+
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,28px)}
+@media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
+.plan{border:2px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.plan.hl{border-color:var(--coral)}
+.plan .big{font:700 clamp(28px,3.6vw,40px)/1 Unbounded,sans-serif}
+.plan .big small{font:600 16px Manrope,sans-serif;color:var(--soft);display:block;margin-top:8px}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:5px;width:15px;height:15px;border-radius:50%;background:var(--turq)}
+.split{margin-top:clamp(20px,3vw,32px);display:grid;gap:8px}
+.split .bar{display:flex;border-radius:14px;overflow:hidden;font-weight:800;font-size:14px;min-height:50px}
+.split .bar div{display:flex;align-items:center;padding:0 16px}
+.split .a{background:var(--teal);color:#fff;flex:1}
+.split .b{background:var(--coral);color:#1a0a05}
+.split p{font-size:14px;color:var(--soft)}
+
+.why{background:var(--pale)}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.w3{grid-template-columns:minmax(0,1fr)}}
+.w{background:var(--card);border-radius:24px;padding:24px}
+.w h3{margin:0 0 8px}
+.w p{color:var(--soft)}
+.cmp{margin-top:20px;background:var(--card);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.cmp h3{margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:14px;color:var(--soft)}
+thead th:last-child{color:var(--coral)}
+td.y{font-weight:800;color:var(--turq)}
+td.n,td.s{color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:10px 4px}}
+
+.faq{display:grid;gap:10px;max-width:860px}
+details{border:2px solid var(--line);border-radius:18px;padding:0 18px;background:var(--card)}
+summary{cursor:pointer;font-weight:800;min-height:56px;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font:700 22px Unbounded,sans-serif;color:var(--coral)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 16px;color:var(--soft)}
+
+footer{background:#08171c;color:#a9c2c4;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer .logo{color:#f2fbfa;font-size:17px;margin-bottom:10px}
+footer b{color:#f2fbfa;display:block;margin-bottom:6px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a.u{text-decoration:underline;overflow-wrap:anywhere}
+
+/* dialog */
+dialog{border:0;padding:0;border-radius:28px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(4,16,20,.6)}
+.dlg{padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.dlg .hd{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--ink);font:700 20px Manrope,sans-serif;cursor:pointer}
+.sum{background:var(--pale);border-radius:16px;padding:12px 14px;font-size:14px;display:grid;gap:2px}
+.sum b{font-size:16px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:800;font-size:14px;margin-bottom:8px}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pm label{display:grid;gap:2px;align-content:start;padding:12px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-size:15px;min-height:64px}
+.pm label b{font-weight:800}
+.pm label span{font-weight:500;font-size:13px;color:var(--soft)}
+.pm input{position:absolute;opacity:0;width:1px;height:1px}
+.pm label:has(input:checked){border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--card))}
+.pm label:has(input:focus-visible){outline:3px solid var(--turq);outline-offset:2px}
+.ck{display:flex;gap:10px;align-items:start;font-size:14px}
+.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--teal)}
+.done{text-align:center;display:grid;gap:10px;padding:8px 0}
+.done .code{font:700 28px Unbounded,sans-serif;color:var(--coral)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <button class="menu" type="button" id="sb-open" aria-controls="sb" aria-expanded="false" data-ta="menuA" aria-label="Open your account menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="logo" href="#top" aria-label="Camelot">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29V11h4v3h3v-3h4v3h3v-3h4v3h3v-3h1v18z" fill="#ff6b4a"/><path d="M5 29V11h4v3h3v-3h4v18z" fill="#e2553a"/><path d="M13 29v-6a3 3 0 0 1 6 0v6z" fill="#0c1f26"/><path d="M16 3v8" stroke="#22b3a6" stroke-width="2"/><path d="M16 3l7 2.5-7 2.5z" fill="#22b3a6"/></svg>
+      <span class="lt">Camelot</span>
+    </a>
+    <ul>
+      <li><a href="#shifts" data-t="navShifts">Shifts</a></li>
+      <li><a href="#how" data-t="navHow">How it works</a></li>
+      <li><a href="#trust" data-t="navTrust">Trust</a></li>
+      <li><a href="#pricing" data-t="navPricing">Pricing</a></li>
+      <li><a href="#faq" data-t="navFaq">FAQ</a></li>
+    </ul>
+    <div class="lang" role="group" id="lang" data-ta="langAria" aria-label="Language">
+      <button type="button" data-l="uz" lang="uz">O'z</button>
+      <button type="button" data-l="ru" lang="ru">Рус</button>
+      <button type="button" data-l="en" lang="en">Eng</button>
+    </div>
+    <div class="navb" id="acct">
+      <button class="btn g s" type="button" data-auth="in" data-t="login">Log in</button>
+      <button class="btn p s" type="button" data-auth="up" data-t="signup">Sign up</button>
+    </div>
+    <div class="navb" id="acct-in" hidden>
+      <button class="chip" type="button" id="chip"></button>
+    </div>
+  </div>
+</nav>
+<aside class="sb" id="sb" data-ta="accH" aria-label="Your account">
+      <div class="av" id="sb-av" aria-hidden="true"></div>
+      <div id="sb-guest" style="display:grid;gap:10px"><p class="note" data-t="sbGuest"></p><button class="btn p" type="button" data-auth="up" data-t="signup"></button><button class="btn g" type="button" data-auth="in" data-t="login"></button></div>
+      <div id="sb-user" hidden style="display:grid;gap:14px">
+        <div class="who"><b id="sb-name"></b><span class="tag" id="sb-role"></span><span class="note" id="sb-email"></span><span class="note" id="sb-since"></span></div>
+        <div class="sbp"><button class="btn g s" type="button" id="sb-photo"></button><button class="lnk" type="button" id="sb-photo-x" data-t="photoRemove"></button><input type="file" id="sb-file" accept="image/*" hidden></div>
+        <p class="msg" id="sb-msg" role="status"></p>
+        <div class="sbs" id="sb-stats"></div>
+        <div class="earn" id="sb-earn"></div>
+        <div class="rvbox" id="sb-rv"></div>
+        <p class="vf" id="sb-verif"></p>
+        <div class="sbn">
+          <button type="button" id="sb-edit" data-t="editProfile"></button>
+          <a href="#shifts" id="sb-saved"><span data-t="savedH"></span><em id="sb-saved-n">0</em></a>
+          <a href="#reservations" id="sb-res"><span data-t="resH"></span><em id="sb-res-n">0</em></a>
+          <a href="#post" id="sb-shifts"><span data-t="myShifts"></span><em id="sb-shifts-n">0</em></a>
+          <a href="mailto:anvarnematov111@gmail.com" data-t="contact"></a>
+          <button type="button" id="sb-out" data-t="logout"></button>
+          <button type="button" id="sb-del" class="danger" data-t="deleteAcc"></button>
+        </div>
+      </div>
+    </aside>
+<div class="sbback" id="sbback" hidden></div>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-t="heroH">Short paid shifts for students, around your classes.</h1>
+      <p class="lead" data-t="heroLead">Cafés, shops and events in Tashkent post shifts of a few hours. Verified students reserve a place, choose how to get paid and show up. Businesses get reliable extra hands without a long hiring process.</p>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat hot"><b id="s-open">0</b><span data-t="statOpen">open shifts this week</span></div>
+      <div class="stat"><b id="s-places">0</b><span data-t="statPlaces">places left to reserve</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="filters" role="search">
+      <input id="q" type="search" data-tp="searchPh" data-ta="searchAria" placeholder="Search shifts" aria-label="Search shifts">
+      <select id="area" data-ta="areaAria" aria-label="Area"></select>
+      <select id="when" data-ta="whenAria" aria-label="When">
+        <option value="" data-t="anyDay">Any day</option>
+        <option value="today" data-t="today">Today</option>
+        <option value="tomorrow" data-t="tomorrow">Tomorrow</option>
+        <option value="weekend" data-t="weekend">This weekend</option>
+      </select>
+      <select id="sort" data-ta="sortAria" aria-label="Sort">
+        <option value="date" data-t="sortDate">Soonest first</option>
+        <option value="pay" data-t="sortPay">Best pay per hour</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<section class="band board" id="shifts">
+  <div class="wrap">
+    <div class="top">
+      <h2 id="count">Open shifts</h2>
+      <a class="btn g s" href="#post" data-t="postShift">Post a shift</a>
+    </div>
+    <div class="svbar" id="svbar" hidden><span data-t="showingSaved"></span><button type="button" id="sv-all" data-t="showAll"></button></div>
+    <div class="cats" id="cats" role="group" data-ta="typeAria" aria-label="Type of work"></div>
+    <div class="list" id="list"></div>
+    <p class="note sample" data-t="sampleNote">Sample listings for this preview.</p>
+    <p class="note" id="sync" hidden></p>
+    <p class="note" id="ro" hidden data-t="roNote"></p>
+  </div>
+</section>
+
+<section class="band mine-band" id="me">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="meH">Your Camelot</h2>
+      <p class="lead" data-t="meLead">Set up your student profile once, keep track of the shifts you reserved, and post a shift if you run a business.</p>
+    </div>
+    <div class="mecols">
+    <div class="tri">
+      <div class="panel" id="profile">
+        <h3 data-t="profH">Student profile</h3>
+        <div class="gate" id="g-stu"><p data-t="needStudent"></p><button class="btn p" type="button" data-auth="up" data-role="student" data-t="asStudent"></button></div>
+        <form id="pf" novalidate>
+          <label class="f" for="p-name"><span data-t="fullName">Full name</span><input id="p-name" autocomplete="name" required></label>
+          <div class="row2">
+            <label class="f" for="p-uni"><span data-t="uni">University</span><input id="p-uni" data-tp="uniPh"></label>
+            <label class="f" for="p-year"><span data-t="year">Year</span><select id="p-year">
+              <option value="y1" data-t="y1">1st</option><option value="y2" data-t="y2">2nd</option><option value="y3" data-t="y3">3rd</option><option value="y4" data-t="y4">4th</option><option value="y5" data-t="y5">Master's</option>
+            </select></label>
+          </div>
+          <label class="f" for="p-phone"><span data-t="phone">Phone</span><input id="p-phone" type="tel" autocomplete="tel" placeholder="+998" required></label>
+          <div class="f" role="group" aria-labelledby="days-l"><b id="days-l" style="font-size:14px" data-t="freeDays">Days you're usually free</b>
+            <div class="days" id="days"></div>
+          </div>
+          <label class="f" for="p-skills"><span data-t="skills">Skills and languages</span><input id="p-skills" data-tp="skillsPh"></label>
+          <label class="ck"><input type="checkbox" id="p-18" required><span data-t="adult">I'm 18 or over.</span></label>
+          <button class="btn" type="submit" data-t="save">Save profile</button>
+          <p class="msg" id="p-msg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="panel" id="reservations">
+        <h3 id="res-h">My reservations</h3>
+        <ul class="res" id="res"></ul>
+        <p class="note" id="res-empty"></p>
+        <p class="note" data-t="publicNote"></p>
+      </div>
+
+      <div class="panel" id="post">
+        <h3 data-t="postShift">Post a shift</h3>
+        <div class="gate" id="g-biz"><p data-t="needBiz"></p><button class="btn p" type="button" data-auth="up" data-role="biz" data-t="asBiz"></button></div>
+        <form id="jf" novalidate>
+          <label class="f" for="j-title"><span data-t="jobTitle">Job title</span><input id="j-title" required data-tp="jobTitlePh"></label>
+          <div class="row2">
+            <label class="f" for="j-biz"><span data-t="bizName">Business name</span><input id="j-biz" required></label>
+            <label class="f" for="j-cat"><span data-t="type">Type of work</span><select id="j-cat"></select></label>
+          </div>
+          <div class="row2">
+            <label class="f" for="j-area"><span data-t="areaL">Area</span><select id="j-area"></select></label>
+            <label class="f" for="j-date"><span data-t="date">Date</span><input id="j-date" type="date" required></label>
+          </div>
+          <div class="row3">
+            <label class="f" for="j-start"><span data-t="start">Start</span><input id="j-start" type="time" required value="10:00"></label>
+            <label class="f" for="j-end"><span data-t="end">End</span><input id="j-end" type="time" required value="14:00"></label>
+            <label class="f" for="j-spots"><span data-t="places">Places</span><input id="j-spots" type="number" min="1" max="50" value="2" required></label>
+          </div>
+          <label class="f" for="j-pay"><span data-t="payF">Pay for the whole shift, so'm</span><input id="j-pay" type="number" min="1000" step="1000" required inputmode="numeric"></label>
+          <label class="f" for="j-req"><span><span data-t="reqL">Requirements</span> <em data-t="oneLine">one per line</em></span><textarea id="j-req" data-tp="reqPh"></textarea></label>
+          <label class="f" for="j-phone"><span data-t="callF">Call number for students</span><input id="j-phone" type="tel" required placeholder="+998"></label>
+          <button class="btn p" type="submit" data-t="publish">Publish shift</button>
+          <p class="msg" id="j-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+    </div>
+    <p class="note" id="devnote" style="margin-top:16px" data-t="deviceNote">In this preview, your data stays on this device.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="howH">How Camelot works</h2>
+      <p class="lead" data-t="howLead">One marketplace, two sides.</p>
+    </div>
+    <div class="two">
+      <div class="side">
+        <h3 data-t="forStudents">For students</h3>
+        <ol class="steps">
+          <li><div><b data-t="s1b"></b><span data-t="s1s"></span></div></li>
+          <li><div><b data-t="s2b"></b><span data-t="s2s"></span></div></li>
+          <li><div><b data-t="s3b"></b><span data-t="s3s"></span></div></li>
+          <li><div><b data-t="s4b"></b><span data-t="s4s"></span></div></li>
+        </ol>
+      </div>
+      <div class="side">
+        <h3 data-t="forBiz">For businesses</h3>
+        <ol class="steps">
+          <li><div><b data-t="b1b"></b><span data-t="b1s"></span></div></li>
+          <li><div><b data-t="b2b"></b><span data-t="b2s"></span></div></li>
+          <li><div><b data-t="b3b"></b><span data-t="b3s"></span></div></li>
+          <li><div><b data-t="b4b"></b><span data-t="b4s"></span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust band" id="trust">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="trustH">Trust and safety on every shift</h2>
+      <p class="lead" data-t="trustLead"></p>
+    </div>
+    <div class="grid4">
+      <div class="tc"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="7" width="28" height="20" rx="4" fill="#22b3a6"/><circle cx="12" cy="16" r="4" fill="#fff"/><path d="M6 24c1-3 3.5-4 6-4s5 1 6 4" fill="#fff"/><path d="M21 14h7M21 19h5" stroke="#fff" stroke-width="2"/></svg><h3 data-t="t1h"></h3><p data-t="t1p"></p></div>
+      <div class="tc"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L17 24.6 8.6 29l1.6-9.4L3.4 13l9.4-1.4z" fill="#ff6b4a"/></svg><h3 data-t="t2h"></h3><p data-t="t2p"></p></div>
+      <div class="tc"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="13" r="5" fill="#22b3a6"/><circle cx="23" cy="13" r="5" fill="#d9f3f0"/><path d="M3 29c1-6 5-8 9-8s8 2 9 8z" fill="#22b3a6"/><path d="M15 29c1-6 4-8 8-8s7 2 8 8z" fill="#d9f3f0"/></svg><h3 data-t="t3h"></h3><p data-t="t3p"></p></div>
+      <div class="tc"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l12 5v8c0 8-5.5 13-12 15C10.5 29 5 24 5 16V8z" fill="#ff6b4a"/><path d="M11 17l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3 data-t="t4h"></h3><p data-t="t4p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="priceH">Businesses pay only for shifts that happen</h2>
+      <p class="lead" data-t="priceLead"></p>
+    </div>
+    <div class="price">
+      <div class="plan">
+        <h3 data-t="students">Students</h3>
+        <div class="big"><span data-t="free">Free</span><small data-t="freeSub"></small></div>
+        <ul><li data-t="sp1"></li><li data-t="sp2"></li><li data-t="sp3"></li></ul>
+      </div>
+      <div class="plan hl">
+        <h3 data-t="businesses">Businesses</h3>
+        <div class="big"><span data-t="perShift">Per shift</span><small data-t="perShiftSub"></small></div>
+        <ul><li data-t="bp1"></li><li data-t="bp2"></li><li data-t="bp3"></li></ul>
+      </div>
+    </div>
+    <div class="split" data-ta="splitAria" aria-label="How a shift payment is split">
+      <div class="bar"><div class="a" data-t="splitA"></div><div class="b" data-t="splitB"></div></div>
+      <p data-t="splitP"></p>
+    </div>
+  </div>
+</section>
+
+<section class="why band" id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="whyH">Why now, in Uzbekistan</h2>
+      <p class="lead" data-t="whyLead"></p>
+    </div>
+    <div class="w3">
+      <div class="w"><h3 data-t="w1h"></h3><p data-t="w1p"></p></div>
+      <div class="w"><h3 data-t="w2h"></h3><p data-t="w2p"></p></div>
+      <div class="w"><h3 data-t="w3h"></h3><p data-t="w3p"></p></div>
+    </div>
+    <div class="cmp">
+      <h3 data-t="fitH">Where Camelot fits</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th></th><th data-t="jobBoards">Job boards</th><th data-t="chatCh">Chat job channels</th><th>Camelot</th></tr></thead>
+          <tbody>
+            <tr><td data-t="r1"></td><td class="n" data-t="no"></td><td class="s" data-t="sometimes"></td><td class="y" data-t="yes"></td></tr>
+            <tr><td data-t="r2"></td><td class="n" data-t="no"></td><td class="n" data-t="no"></td><td class="y" data-t="yes"></td></tr>
+            <tr><td data-t="r3"></td><td class="n" data-t="no"></td><td class="n" data-t="no"></td><td class="y" data-t="yes"></td></tr>
+            <tr><td data-t="r4"></td><td class="n" data-t="no"></td><td class="n" data-t="no"></td><td class="y" data-t="yes"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head"><h2 data-t="faqH">Questions people ask</h2></div>
+    <div class="faq">
+      <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+      <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+      <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+      <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+      <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29V11h4v3h3v-3h4v3h3v-3h4v3h3v-3h1v18z" fill="#ff6b4a"/><path d="M13 29v-6a3 3 0 0 1 6 0v6z" fill="#08171c"/><path d="M16 3v8" stroke="#22b3a6" stroke-width="2"/><path d="M16 3l7 2.5-7 2.5z" fill="#22b3a6"/></svg>Camelot</a>
+      <p data-t="tagline">A student-shift marketplace, made in Tashkent.</p>
+    </div>
+    <div><b data-t="explore">Explore</b><ul><li><a href="#shifts" data-t="openShifts">Open shifts</a></li><li><a href="#post" data-t="postShift">Post a shift</a></li><li><a href="#me" data-auth="up" data-t="signup">Sign up</a></li><li><a href="#faq" data-t="navFaq">FAQ</a></li></ul></div>
+    <div><b data-t="contact">Contact the team</b><ul>
+      <li><span data-t="emailL">Email:</span> <a class="u" href="mailto:anvarnematov111@gmail.com">anvarnematov111@gmail.com</a></li>
+      <li><span data-t="phoneL">Phone:</span> +998 00 555 00 00 <span data-t="sampleTag">(sample)</span></li>
+      <li data-t="city">Tashkent, Uzbekistan</li>
+    </ul></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <form method="dialog" class="dlg" id="rf" novalidate>
+    <div class="hd"><h3 id="d-title"></h3><button class="x" type="button" id="d-x" data-ta="close" aria-label="Close">×</button></div>
+    <div class="sum" id="d-sum"></div>
+    <div id="d-body">
+      <div style="display:grid;gap:12px">
+        <div class="row2">
+          <label class="f" for="r-name"><span data-t="fullName">Full name</span><input id="r-name" autocomplete="name" required></label>
+          <label class="f" for="r-phone"><span data-t="phone">Phone</span><input id="r-phone" type="tel" autocomplete="tel" required placeholder="+998"></label>
+        </div>
+        <label class="f" for="r-uni"><span data-t="uni">University</span><input id="r-uni" data-tp="uniPh"></label>
+        <fieldset>
+          <legend data-t="payQ">How do you want to be paid?</legend>
+          <div class="pm">
+            <label><input type="radio" name="pm" value="cash" checked><b data-t="pm_cash"></b><span data-t="pm_cashS"></span></label>
+            <label><input type="radio" name="pm" value="click"><b data-t="pm_click"></b><span data-t="pm_clickS"></span></label>
+            <label><input type="radio" name="pm" value="payme"><b data-t="pm_payme"></b><span data-t="pm_paymeS"></span></label>
+            <label><input type="radio" name="pm" value="card"><b data-t="pm_card"></b><span data-t="pm_cardS"></span></label>
+          </div>
+        </fieldset>
+        <label class="ck"><input type="checkbox" id="r-ok"><span data-t="rOk"></span></label>
+        <p class="msg" id="r-msg" role="status" style="color:var(--coral)"></p>
+        <button class="btn p" type="submit" data-t="confirm">Confirm reservation</button>
+        <p class="note" data-t="dNote"></p>
+      </div>
+    </div>
+    <div class="done" id="d-done" hidden>
+      <p data-t="codeIs">Your code is</p>
+      <p class="code" id="d-code"></p>
+      <p class="note" id="d-next"></p>
+      <button class="btn" type="button" id="d-ok" data-t="done">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="edlg" aria-labelledby="e-title">
+  <form class="dlg" id="ef" novalidate>
+    <div class="hd"><h3 id="e-title" data-t="editProfile"></h3><button class="x" type="button" data-close data-ta="close" aria-label="Close">×</button></div>
+    <label class="f" for="e-name"><span data-t="fullName">Full name</span><input id="e-name" autocomplete="name" required></label>
+    <label class="f" for="e-org"><span id="e-orgl" data-t="uni">University</span><input id="e-org"></label>
+    <label class="f" for="e-phone"><span data-t="phone">Phone</span><input id="e-phone" type="tel" autocomplete="tel" placeholder="+998"></label>
+    <p class="msg" id="e-msg" role="status" style="color:var(--coral)"></p>
+    <button class="btn p" type="submit" data-t="saveChanges"></button>
+  </form>
+</dialog>
+
+<dialog id="rvdlg" aria-labelledby="rv-title">
+  <form class="dlg" id="rvf" novalidate>
+    <div class="hd"><h3 id="rv-title"></h3><button class="x" type="button" data-close data-ta="close" aria-label="Close">×</button></div>
+    <div role="group" aria-labelledby="rv-q" style="display:grid;gap:8px"><b id="rv-q" style="font-size:14px" data-t="starsQ"></b><div class="stpick" id="rv-stars"></div></div>
+    <label class="f" for="rv-text"><span data-t="reviewL"></span><textarea id="rv-text" maxlength="300" data-tp="reviewPh"></textarea></label>
+    <p class="msg" id="rv-msg" role="status" style="color:var(--coral)"></p>
+    <button class="btn p" type="submit" data-t="sendReview"></button>
+    <p class="note" data-t="publicNote"></p>
+  </form>
+</dialog>
+
+<dialog id="xdlg" aria-labelledby="x-title">
+  <div class="dlg">
+    <div class="hd"><h3 id="x-title" data-t="delQ"></h3><button class="x" type="button" data-close data-ta="close" aria-label="Close">×</button></div>
+    <p id="x-text"></p>
+    <p class="msg" id="x-msg" role="status" style="color:var(--coral)"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn d" type="button" id="x-yes" data-t="deleteAcc"></button><button class="btn g" type="button" data-close data-t="cancel"></button></div>
+  </div>
+</dialog>
+
+<dialog id="adlg" aria-labelledby="a-title">
+  <div class="dlg">
+    <div class="hd"><h3 id="a-title"></h3><button class="x" type="button" id="a-x" data-ta="close" aria-label="Close">×</button></div>
+    <div class="tabs" id="a-tabs" role="group"><button type="button" data-v="up" data-t="tabUp"></button><button type="button" data-v="in" data-t="tabIn"></button></div>
+    <p class="note" id="a-why" hidden></p>
+    <form id="af" novalidate style="display:grid;gap:12px">
+      <fieldset id="a-roles">
+        <legend data-t="signAs">Sign up as</legend>
+        <div class="pm">
+          <label><input type="radio" name="role" value="student" checked><b data-t="roleStudent"></b><span data-t="roleStudentS"></span></label>
+          <label><input type="radio" name="role" value="biz"><b data-t="roleBiz"></b><span data-t="roleBizS"></span></label>
+        </div>
+      </fieldset>
+      <label class="f" for="a-email"><span data-t="email">Email</span><input id="a-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"></label>
+      <div id="a-upf" style="display:grid;gap:12px">
+        <label class="f" for="a-name"><span data-t="fullName">Full name</span><input id="a-name" autocomplete="name" required></label>
+        <label class="f" for="a-org"><span id="a-orgl" data-t="uni">University</span><input id="a-org"></label>
+        <label class="ck" id="a-18w"><input type="checkbox" id="a-18"><span data-t="adult18">I'm 18 or over.</span></label>
+      </div>
+      <p class="msg" id="a-msg" role="status" style="color:var(--coral)"></p>
+      <button class="btn p" type="submit" id="a-go"></button>
+      <p class="note" id="a-note" data-t="aNote"></p>
+    </form>
+    <div id="a-acc" hidden style="display:grid;gap:12px">
+      <div class="acc" id="a-info"></div>
+      <a class="btn" id="a-goto" href="#me" data-t="goMine">Go to Your Camelot</a>
+      <button class="btn g" type="button" id="a-out" data-t="logout">Log out</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const ruPl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const T={
+en:{
+menuA:"Open your account menu",navShifts:"Shifts",navHow:"How it works",navTrust:"Trust",navPricing:"Pricing",navFaq:"FAQ",postShift:"Post a shift",signup:"Sign up",login:"Log in",saveShift:"Save",savedShift:"Saved",savedH:"Saved shifts",showingSaved:"Showing your saved shifts.",showAll:"Show all shifts",noSaved:"You haven't saved any shifts yet. Tap Save on a shift to keep it here.",earnH:"Earnings history",earned:"Earned so far",thisMonth:"This month",noEarn:"Finished shifts and what you earned will show here.",rateBiz:"Rate the business",rateStu:"Rate the student",rateT:n=>"Rate "+n,yourRating:"Your rating",editRv:"Edit",starsQ:"How did it go?",starN:n=>n+" of 5 stars",reviewL:"Short review (optional)",reviewPh:"What went well, and what could be better?",sendReview:"Post review",pickStars:"Please choose 1 to 5 stars.",reviewsAbout:"Reviews about you",noReviews:"No reviews yet. They appear after shifts.",nReviews:n=>n===1?"1 review":n+" reviews",bookingsH:"Bookings on your shifts",noBookings:"No one has booked your shifts yet.",publicNote:"Ratings and reviews are visible to everyone on this page.",sbGuest:"Sign up to get your own profile, photo and dashboard.",photoAdd:"Add photo",photoChange:"Change photo",photoRemove:"Remove photo",photoBad:"Please choose a picture file.",editProfile:"Edit profile",myShifts:"My posted shifts",deleteAcc:"Delete account",delQ:"Delete your Camelot account?",delStu:"This removes your profile, photo and reservations. It can't be undone.",delBiz:"This removes your account, photo and the shifts you posted. It can't be undone.",cancel:"Cancel",saveChanges:"Save changes",stUpcoming:"Upcoming shifts",stEarn:"Expected pay",stPosted:"Shifts posted",stBooked:"Places booked",verifStu:"Verification: bring your student ID and passport",verifBiz:"Verification: business documents pending",since:d=>"Member since "+d,saved:"Saved.",aOne:e=>"This login already has a Camelot account ("+e+"). Log in with that email.",roNote:"You can browse this shared board. To sign up, post or reserve, ask the Camelot team to invite you as an editor.",wFail:"That didn't save. Please try again in a moment.",syncLoad:"Loading shared shifts…",syncOk:"Shared board: everyone who opens this page sees the same shifts and bookings.",syncFail:"Shared shifts can't be reached right now. Showing sample shifts.",aNoteS:"Preview only: no email is sent. Your account is linked to your Claude login.",langAria:"Language",tabUp:"Sign up",tabIn:"Log in",upH:"Create your Camelot account",inH:"Log in to Camelot",accH:"Your account",signAs:"Sign up as",roleStudent:"Student",roleStudentS:"Find and reserve shifts",roleBiz:"Business owner",roleBizS:"Post shifts and find students",email:"Email",adult18:"I'm 18 or over.",create:"Create account",aNeed:"Please enter your name and a valid email.",aEmail:"Please enter a valid email.",aAdult:"Students on Camelot must be 18 or over.",aExists:"This email already has an account. Log in instead.",aNone:"There's no account with this email on this device. Sign up first.",aNote:"Preview only: no email is sent, and accounts are kept on this device.",logout:"Log out",goMine:"Go to Your Camelot",needStudent:"Sign up or log in as a student to reserve shifts and keep a profile.",needBiz:"Sign up or log in as a business owner to post shifts.",asStudent:"Sign up as a student",asBiz:"Sign up as a business owner",whyStudent:"To reserve a shift, sign up or log in as a student.",whyBiz:"To post a shift, sign up or log in as a business owner.",signedAs:(r)=>"Signed in as "+r,welcome:n=>"Welcome, "+n+".",
+heroH:"Short paid shifts for students, around your classes.",
+heroLead:"Cafés, shops and events in Tashkent post shifts of a few hours. Verified students reserve a place, choose how to get paid and show up. Businesses get reliable extra hands without a long hiring process.",
+statOpen:"open shifts this week",statPlaces:"places left to reserve",
+searchPh:"Search shifts, e.g. café, events, Chilonzor",searchAria:"Search shifts",areaAria:"Area",whenAria:"When",sortAria:"Sort",typeAria:"Type of work",
+anyArea:"Any area",anyDay:"Any day",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",sortDate:"Soonest first",sortPay:"Best pay per hour",
+allWork:"All work",cat_food:"Café and food",cat_shop:"Shops and stock",cat_events:"Events",cat_courier:"Courier help",cat_cleaning:"Cleaning",cat_office:"Office help",
+count:n=>n===1?"1 open shift":n+" open shifts",
+sampleNote:"Sample listings for this preview. The businesses, pay and phone numbers are made up, and the 555 numbers don't connect to anyone.",
+when:"When",payLbl:"Pay for the shift",perHour:x=>"about "+x+" an hour",hShort:"h",areaL:"Area",callLbl:"Call number",reqAria:"Requirements",noReq:"No special requirements",
+left:(l,s)=>l+" of "+s+" places left",full:"Full, call to join the backup list",call:"Call",remove:"Remove",reserve:"Reserve",booked:"You reserved this",
+empty:"No shifts match these filters. Try another area or day.",todayP:"Today",tomorrowP:"Tomorrow",
+meH:"Your Camelot",meLead:"Set up your student profile once, keep track of the shifts you reserved, and post a shift if you run a business.",
+profH:"Student profile",fullName:"Full name",uni:"University",uniPh:"e.g. NewUU",year:"Year",y1:"1st year",y2:"2nd year",y3:"3rd year",y4:"4th year",y5:"Master's",
+phone:"Phone",freeDays:"Days you're usually free",skills:"Skills and languages",skillsPh:"e.g. Uzbek, Russian, English, barista",
+adult:"I'm 18 or over and I'll bring my student ID and passport to verification.",save:"Save profile",
+pNeed:"Please add your name and phone.",pAdult:"Camelot is for students who are 18 or over.",pSaved:"Profile saved. Your details will fill in when you reserve.",
+resH:"My reservations",resEmpty:"You haven't reserved a shift yet. Pick one from the board above.",paidBy:m=>"Paid by: "+m,questions:"Questions: ",cancelRes:"Cancel reservation",
+jobTitle:"Job title",jobTitlePh:"e.g. Café helper",bizName:"Business name",type:"Type of work",date:"Date",start:"Start",end:"End",places:"Places",
+payF:"Pay for the whole shift, so'm",reqL:"Requirements",oneLine:"one per line",reqPh:"18 or over\nSpeaks Uzbek and Russian\nBlack clothing",callF:"Call number for students",publish:"Publish shift",
+jNeed:"Please fill in every field except requirements.",jDate:"Pick today or a later date.",jPay:"Please enter the pay for the shift.",jLive:"Your shift is live on the board.",
+deviceNote:"In this preview, your profile, reservations and posted shifts are kept on this device only, and no money moves.",
+howH:"How Camelot works",howLead:"One marketplace, two sides. Every shift shows its time, place, task, requirements and pay before anyone commits.",
+forStudents:"For students",forBiz:"For businesses",
+s1b:"Create your profile and get verified",s1s:"Bring your student ID and passport once. Then you can reserve.",
+s2b:"Pick shifts around your timetable",s2s:"Filter by area, day and type of work, and read the requirements first.",
+s3b:"Reserve and choose how you're paid",s3s:"Cash on site, Click, Payme or a transfer to your Uzcard or Humo card.",
+s4b:"Work the shift and get rated",s4s:"A reminder comes the day before. Good ratings open up more shifts.",
+b1b:"Post a shift in minutes",b1s:"Set the time, place, task, requirements, pay and a call number.",
+b2b:"Get verified students who fit",b2s:"Students nearby who are free at that time see it first.",
+b3b:"Stay covered",b3s:"If someone cancels late, the next student on the backup list is offered the place.",
+b4b:"Rate and rebook",b4s:"Rate each student and invite the ones you liked again.",
+trustH:"Trust and safety on every shift",trustLead:"Short shifts only work when both sides can count on each other.",
+t1h:"Verified students",t1p:"Every student is checked with a student ID and passport, and must be 18 or over.",
+t2h:"Ratings both ways",t2p:"Students rate businesses and businesses rate students after every shift.",
+t3h:"Backup cover",t3p:"Each shift keeps a backup list, so a late cancellation doesn't leave the business short.",
+t4h:"Honest listings",t4p:"Businesses must show the real task, requirements and pay. Students who miss shifts lose access.",
+priceH:"Businesses pay only for shifts that happen",priceLead:"No subscription and no fee to post. Camelot earns a service fee when a shift is completed.",
+students:"Students",free:"Free",freeSub:"to join, reserve and work shifts",sp1:"Keep the full pay shown on the shift",sp2:"Choose how you're paid",sp3:"Build a rating that opens more work",
+businesses:"Businesses",perShift:"Per shift",perShiftSub:"a service fee on each completed shift",bp1:"Posting shifts is free",bp2:"No monthly plan or contract",bp3:"Verification, matching and backup cover included",
+splitAria:"How a shift payment is split",splitA:"Student's pay for the shift",splitB:"Camelot fee",splitP:"The business pays the shift's pay plus Camelot's service fee. The student keeps the pay shown when they reserved.",
+whyH:"Why now, in Uzbekistan",whyLead:"The pieces are already here. What's missing is a trusted way to match them for a few hours at a time.",
+w1h:"A young student population",w1p:"Students want paid work that fits around lectures and exams, not full-time hours.",
+w2h:"Busy cafés, shops and events",w2p:"Service businesses have peaks at weekends, holidays and sales, and need extra people for those hours only.",
+w3h:"People already pay by phone",w3p:"Mobile payment apps such as Click and Payme are part of everyday life, so paying per shift is easy.",
+fitH:"Where Camelot fits",jobBoards:"Job boards",chatCh:"Chat job channels",r1:"Built for shifts of a few hours",r2:"Verified students",r3:"Ratings on both sides",r4:"Backup if someone cancels",yes:"Yes",no:"No",sometimes:"Sometimes",
+faqH:"Questions people ask",
+q1:"Who can work shifts on Camelot?",a1:"University students who are 18 or over and have been verified with a student ID and passport.",
+q2:"How do I get paid?",a2:"When you reserve, you choose cash on site, Click, Payme or a transfer to your Uzcard or Humo card. The pay shown on the shift is what you receive.",
+q3:"Can I cancel a reservation?",a3:"Yes. Cancel as early as you can so the next student on the backup list gets the place. Late cancellations lower your rating.",
+q4:"What does it cost a business?",a4:"Posting is free. The business pays the shift's pay plus a service fee only when the shift is completed.",
+q5:"What if a student doesn't show up?",a5:"Every shift keeps a backup list. The next student is offered the place, and the student who missed it loses rating and, after repeated misses, access.",
+q6:"Who should I call about a shift?",a6:"Each listing shows the business's call number for questions about the task, the place or the dress code.",
+tagline:"A student-shift marketplace, made in Tashkent.",explore:"Explore",openShifts:"Open shifts",contact:"Contact the team",emailL:"Email:",phoneL:"Phone:",sampleTag:"(sample)",city:"Tashkent, Uzbekistan",
+dTitle:"Reserve this shift",close:"Close",payQ:"How do you want to be paid?",
+pm_cash:"Cash on site",pm_cashS:"From the business after the shift",pm_click:"Click",pm_clickS:"To your Click wallet",pm_payme:"Payme",pm_paymeS:"To your Payme wallet",pm_card:"Card transfer",pm_cardS:"Uzcard or Humo, details at verification",
+rOk:"I meet the requirements of this shift and I'll come on time.",rReq:"Please confirm you meet the requirements.",rFull:"Sorry, this shift just filled up.",
+confirm:"Confirm reservation",dNote:"Preview only: the reservation is saved on this device and no payment details are collected.",
+reserved:"Reserved",codeIs:"Your place is reserved. Your code is",done:"Done",
+next:(pm,biz,ph)=>"You'll be paid by "+pm+". If you have questions, call "+biz+" on "+ph+". You'll get a reminder the day before.",
+som:"so'm",days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+},
+uz:{
+menuA:"Hisob menyusini ochish",navShifts:"Smenalar",navHow:"Qanday ishlaydi",navTrust:"Ishonch",navPricing:"Narxlar",navFaq:"Savollar",postShift:"Smena joylash",signup:"Ro'yxatdan o'tish",login:"Kirish",saveShift:"Saqlash",savedShift:"Saqlangan",savedH:"Saqlangan smenalar",showingSaved:"Saqlangan smenalaringiz ko'rsatilmoqda.",showAll:"Barcha smenalar",noSaved:"Hali smena saqlamagansiz. Smenadagi Saqlash tugmasini bosing.",earnH:"Daromad tarixi",earned:"Hozirgacha topilgan",thisMonth:"Shu oy",noEarn:"Tugagan smenalar va topgan pulingiz shu yerda ko'rinadi.",rateBiz:"Biznesni baholash",rateStu:"Talabani baholash",rateT:n=>n+": baholash",yourRating:"Sizning bahoyingiz",editRv:"Tahrirlash",starsQ:"Qanday o'tdi?",starN:n=>"5 dan "+n+" yulduz",reviewL:"Qisqa sharh (ixtiyoriy)",reviewPh:"Nima yaxshi bo'ldi, nimani yaxshilash mumkin?",sendReview:"Sharhni joylash",pickStars:"1 dan 5 gacha yulduz tanlang.",reviewsAbout:"Siz haqingizdagi sharhlar",noReviews:"Hali sharhlar yo'q. Ular smenalardan keyin paydo bo'ladi.",nReviews:n=>n+" ta sharh",bookingsH:"Smenalaringizdagi bronlar",noBookings:"Hali hech kim smenalaringizni band qilmagan.",publicNote:"Baholar va sharhlar bu sahifada hammaga ko'rinadi.",sbGuest:"Shaxsiy profil, rasm va panelga ega bo'lish uchun ro'yxatdan o'ting.",photoAdd:"Rasm qo'shish",photoChange:"Rasmni o'zgartirish",photoRemove:"Rasmni olib tashlash",photoBad:"Rasm faylini tanlang.",editProfile:"Profilni tahrirlash",myShifts:"Joylagan smenalarim",deleteAcc:"Hisobni o'chirish",delQ:"Camelot hisobingiz o'chirilsinmi?",delStu:"Profilingiz, rasmingiz va bronlaringiz o'chiriladi. Buni qaytarib bo'lmaydi.",delBiz:"Hisobingiz, rasmingiz va joylagan smenalaringiz o'chiriladi. Buni qaytarib bo'lmaydi.",cancel:"Bekor qilish",saveChanges:"O'zgarishlarni saqlash",stUpcoming:"Kelgusi smenalar",stEarn:"Kutilayotgan maosh",stPosted:"Joylangan smenalar",stBooked:"Band qilingan joylar",verifStu:"Tekshiruv: talaba guvohnomasi va pasportni olib keling",verifBiz:"Tekshiruv: biznes hujjatlari kutilmoqda",since:d=>"A'zo bo'lgan sana: "+d,saved:"Saqlandi.",aOne:e=>"Bu login bilan Camelot hisobi allaqachon bor ("+e+"). Shu email bilan kiring.",roNote:"Bu umumiy ro'yxatni ko'rishingiz mumkin. Ro'yxatdan o'tish, smena joylash yoki band qilish uchun Camelot jamoasidan sizni muharrir sifatida taklif qilishni so'rang.",wFail:"Saqlanmadi. Birozdan so'ng qayta urinib ko'ring.",syncLoad:"Umumiy smenalar yuklanmoqda…",syncOk:"Umumiy ro'yxat: bu sahifani ochgan har bir kishi bir xil smena va bronlarni ko'radi.",syncFail:"Umumiy smenalarga hozir ulanib bo'lmadi. Namuna smenalar ko'rsatilmoqda.",aNoteS:"Sinov versiyasi: email yuborilmaydi. Hisobingiz Claude loginingizga bog'langan.",langAria:"Til",tabUp:"Ro'yxatdan o'tish",tabIn:"Kirish",upH:"Camelot hisobini yarating",inH:"Camelot'ga kirish",accH:"Hisobingiz",signAs:"Kim sifatida",roleStudent:"Talaba",roleStudentS:"Smena topish va band qilish",roleBiz:"Biznes egasi",roleBizS:"Smena joylash va talaba topish",email:"Email",adult18:"Men 18 yoshdan kattaman.",create:"Hisob yaratish",aNeed:"Ismingiz va to'g'ri email manzilini kiriting.",aEmail:"To'g'ri email manzilini kiriting.",aAdult:"Camelot'dagi talabalar 18 yoshdan katta bo'lishi kerak.",aExists:"Bu email bilan hisob allaqachon bor. Kirish bo'limidan foydalaning.",aNone:"Bu qurilmada bunday email bilan hisob yo'q. Avval ro'yxatdan o'ting.",aNote:"Sinov versiyasi: email yuborilmaydi, hisoblar shu qurilmada saqlanadi.",logout:"Chiqish",goMine:"Sizning Camelot bo'limiga o'tish",needStudent:"Smena band qilish va profil yuritish uchun talaba sifatida ro'yxatdan o'ting yoki kiring.",needBiz:"Smena joylash uchun biznes egasi sifatida ro'yxatdan o'ting yoki kiring.",asStudent:"Talaba sifatida ro'yxatdan o'tish",asBiz:"Biznes egasi sifatida ro'yxatdan o'tish",whyStudent:"Smena band qilish uchun talaba sifatida ro'yxatdan o'ting yoki kiring.",whyBiz:"Smena joylash uchun biznes egasi sifatida ro'yxatdan o'ting yoki kiring.",signedAs:(r)=>r+" sifatida kirgansiz",welcome:n=>"Xush kelibsiz, "+n+".",
+heroH:"Talabalar uchun darslarga mos qisqa pullik smenalar.",
+heroLead:"Toshkentdagi kafelar, do'konlar va tadbirlar bir necha soatlik smenalarni joylaydi. Tasdiqlangan talabalar joy band qiladi, maosh olish usulini tanlaydi va ishga keladi. Bizneslar uzoq yollash jarayonisiz ishonchli yordamchilarga ega bo'ladi.",
+statOpen:"bu haftadagi ochiq smenalar",statPlaces:"band qilish uchun bo'sh joylar",
+searchPh:"Smena qidiring, masalan: kafe, tadbir, Chilonzor",searchAria:"Smena qidirish",areaAria:"Tuman",whenAria:"Qachon",sortAria:"Saralash",typeAria:"Ish turi",
+anyArea:"Barcha tumanlar",anyDay:"Istalgan kun",today:"Bugun",tomorrow:"Ertaga",weekend:"Shu dam olish kunlari",sortDate:"Eng yaqinlari",sortPay:"Soatbay eng yuqori maosh",
+allWork:"Barcha ishlar",cat_food:"Kafe va ovqat",cat_shop:"Do'kon va ombor",cat_events:"Tadbirlar",cat_courier:"Kuryerlik",cat_cleaning:"Tozalash",cat_office:"Ofis yordami",
+count:n=>n+" ta ochiq smena",
+sampleNote:"Bu sinov versiyasidagi e'lonlar namuna. Bizneslar, maosh va telefon raqamlari o'ylab topilgan, 555 raqamlari hech kimga ulanmaydi.",
+when:"Qachon",payLbl:"Smena uchun maosh",perHour:x=>"soatiga taxminan "+x,hShort:"soat",areaL:"Tuman",callLbl:"Telefon raqami",reqAria:"Talablar",noReq:"Maxsus talablar yo'q",
+left:(l,s)=>s+" ta joydan "+l+" tasi bo'sh",full:"Joy qolmagan, zaxira ro'yxati uchun qo'ng'iroq qiling",call:"Qo'ng'iroq",remove:"O'chirish",reserve:"Band qilish",booked:"Siz band qilgansiz",
+empty:"Bu filtrlarga mos smena yo'q. Boshqa tuman yoki kunni tanlang.",todayP:"Bugun",tomorrowP:"Ertaga",
+meH:"Sizning Camelot",meLead:"Talaba profilingizni bir marta to'ldiring, band qilgan smenalaringizni kuzating va biznesingiz bo'lsa, smena joylang.",
+profH:"Talaba profili",fullName:"To'liq ism",uni:"Universitet",uniPh:"masalan, NewUU",year:"Kurs",y1:"1-kurs",y2:"2-kurs",y3:"3-kurs",y4:"4-kurs",y5:"Magistratura",
+phone:"Telefon",freeDays:"Odatda bo'sh kunlaringiz",skills:"Ko'nikmalar va tillar",skillsPh:"masalan: o'zbek, rus, ingliz tili, barista",
+adult:"Men 18 yoshdan kattaman va tekshiruvga talaba guvohnomasi hamda pasportimni olib kelaman.",save:"Profilni saqlash",
+pNeed:"Ism va telefon raqamingizni kiriting.",pAdult:"Camelot 18 yosh va undan katta talabalar uchun.",pSaved:"Profil saqlandi. Band qilganingizda ma'lumotlaringiz avtomatik to'ldiriladi.",
+resH:"Mening bronlarim",resEmpty:"Hali smena band qilmagansiz. Yuqoridagi ro'yxatdan tanlang.",paidBy:m=>"To'lov: "+m,questions:"Savollar uchun: ",cancelRes:"Bronni bekor qilish",
+jobTitle:"Ish nomi",jobTitlePh:"masalan, kafe yordamchisi",bizName:"Biznes nomi",type:"Ish turi",date:"Sana",start:"Boshlanishi",end:"Tugashi",places:"Joylar",
+payF:"Butun smena uchun maosh, so'm",reqL:"Talablar",oneLine:"har qatorda bittadan",reqPh:"18 yoshdan katta\nO'zbek va rus tillarini biladi\nQora kiyim",callF:"Talabalar uchun telefon raqami",publish:"Smenani joylash",
+jNeed:"Talablardan tashqari barcha maydonlarni to'ldiring.",jDate:"Bugungi yoki keyingi sanani tanlang.",jPay:"Smena uchun maoshni kiriting.",jLive:"Smenangiz ro'yxatga joylandi.",
+deviceNote:"Bu sinov versiyasida profilingiz, bronlaringiz va joylangan smenalar faqat shu qurilmada saqlanadi, pul o'tkazilmaydi.",
+howH:"Camelot qanday ishlaydi",howLead:"Bitta platforma, ikki tomon. Har bir smenada vaqt, joy, vazifa, talablar va maosh oldindan ko'rsatiladi.",
+forStudents:"Talabalar uchun",forBiz:"Bizneslar uchun",
+s1b:"Profil yarating va tasdiqlaning",s1s:"Talaba guvohnomasi va pasportingizni bir marta ko'rsating. Shundan so'ng band qila olasiz.",
+s2b:"Dars jadvalingizga mos smenani tanlang",s2s:"Tuman, kun va ish turi bo'yicha saralang, avval talablarni o'qing.",
+s3b:"Band qiling va maosh olish usulini tanlang",s3s:"Joyida naqd, Click, Payme yoki Uzcard yoki Humo kartangizga o'tkazma.",
+s4b:"Smenada ishlang va baho oling",s4s:"Bir kun oldin eslatma keladi. Yaxshi baholar ko'proq smenalarga yo'l ochadi.",
+b1b:"Bir necha daqiqada smena joylang",b1s:"Vaqt, joy, vazifa, talablar, maosh va telefon raqamini kiriting.",
+b2b:"Mos tasdiqlangan talabalarni toping",b2s:"Yaqin atrofdagi va o'sha vaqtda bo'sh talabalar uni birinchi ko'radi.",
+b3b:"Doim zaxira bor",b3s:"Kimdir kech bekor qilsa, joy zaxira ro'yxatidagi keyingi talabaga taklif qilinadi.",
+b4b:"Baholang va qayta taklif qiling",b4s:"Har bir talabani baholang va yoqqanlarini yana taklif qiling.",
+trustH:"Har bir smenada ishonch va xavfsizlik",trustLead:"Qisqa smenalar ikki tomon bir-biriga ishona olgandagina ishlaydi.",
+t1h:"Tasdiqlangan talabalar",t1p:"Har bir talaba guvohnoma va pasport orqali tekshiriladi va 18 yoshdan kichik bo'lmasligi kerak.",
+t2h:"Ikki tomonlama baholash",t2p:"Har bir smenadan so'ng talabalar bizneslarni, bizneslar esa talabalarni baholaydi.",
+t3h:"Zaxira talabalar",t3p:"Har bir smenada zaxira ro'yxati bor, shuning uchun kech bekor qilish biznesni odamsiz qoldirmaydi.",
+t4h:"Halol e'lonlar",t4p:"Bizneslar haqiqiy vazifa, talablar va maoshni ko'rsatishi shart. Smenaga kelmagan talabalar kirish huquqini yo'qotadi.",
+priceH:"Bizneslar faqat bo'lib o'tgan smenalar uchun to'laydi",priceLead:"Obuna yo'q, e'lon joylash bepul. Camelot smena yakunlanganda xizmat haqi oladi.",
+students:"Talabalar",free:"Bepul",freeSub:"ro'yxatdan o'tish, band qilish va ishlash",sp1:"Smenada ko'rsatilgan maosh to'liq sizniki",sp2:"Maosh olish usulini o'zingiz tanlaysiz",sp3:"Reyting to'plang va ko'proq ish oling",
+businesses:"Bizneslar",perShift:"Har smena uchun",perShiftSub:"har bir yakunlangan smena uchun xizmat haqi",bp1:"Smena joylash bepul",bp2:"Oylik to'lov yoki shartnoma yo'q",bp3:"Tekshiruv, moslashtirish va zaxira kiritilgan",
+splitAria:"Smena to'lovi qanday taqsimlanadi",splitA:"Talabaning maoshi",splitB:"Camelot haqi",splitP:"Biznes smena maoshi va Camelot xizmat haqini to'laydi. Talaba band qilganda ko'rsatilgan maoshni to'liq oladi.",
+whyH:"Nega aynan hozir, O'zbekistonda",whyLead:"Barcha qismlar allaqachon mavjud. Yetishmayotgani ularni bir necha soatga ishonchli bog'lash usuli.",
+w1h:"Yosh talabalar",w1p:"Talabalar to'liq stavka emas, ma'ruza va imtihonlarga mos pullik ish istaydi.",
+w2h:"Gavjum kafelar, do'konlar va tadbirlar",w2p:"Xizmat ko'rsatuvchi bizneslarda dam olish kunlari, bayramlar va chegirmalarda ish ko'payadi va faqat shu soatlarga qo'shimcha odam kerak.",
+w3h:"Odamlar allaqachon telefon orqali to'laydi",w3p:"Click va Payme kabi ilovalar kundalik hayotning bir qismi, shuning uchun har smena uchun to'lash oson.",
+fitH:"Camelot qayerda turadi",jobBoards:"Ish saytlari",chatCh:"Chatdagi ish kanallari",r1:"Bir necha soatlik smenalar uchun",r2:"Tasdiqlangan talabalar",r3:"Ikki tomonlama baholash",r4:"Bekor qilinsa zaxira",yes:"Ha",no:"Yo'q",sometimes:"Ba'zan",
+faqH:"Ko'p beriladigan savollar",
+q1:"Camelot orqali kim ishlay oladi?",a1:"Talaba guvohnomasi va pasport orqali tasdiqlangan, 18 yosh va undan katta universitet talabalari.",
+q2:"Maoshni qanday olaman?",a2:"Band qilayotganda joyida naqd, Click, Payme yoki Uzcard yoki Humo kartaga o'tkazmani tanlaysiz. Smenada ko'rsatilgan summani olasiz.",
+q3:"Bronni bekor qila olamanmi?",a3:"Ha. Imkon qadar erta bekor qiling, shunda joy zaxiradagi keyingi talabaga o'tadi. Kech bekor qilish reytingingizni pasaytiradi.",
+q4:"Biznes uchun narxi qancha?",a4:"E'lon joylash bepul. Biznes faqat smena yakunlanganda maosh va xizmat haqini to'laydi.",
+q5:"Talaba kelmasa-chi?",a5:"Har bir smenada zaxira ro'yxati bor. Joy keyingi talabaga taklif qilinadi, kelmagan talaba esa reytingini, takroran kelmasa, kirish huquqini yo'qotadi.",
+q6:"Smena bo'yicha kimga qo'ng'iroq qilaman?",a6:"Har bir e'londa vazifa, joy yoki kiyinish qoidasi bo'yicha savollar uchun biznesning telefon raqami ko'rsatilgan.",
+tagline:"Talabalar uchun smenalar platformasi, Toshkentda yaratilgan.",explore:"Bo'limlar",openShifts:"Ochiq smenalar",contact:"Jamoa bilan bog'lanish",emailL:"Email:",phoneL:"Telefon:",sampleTag:"(namuna)",city:"Toshkent, O'zbekiston",
+dTitle:"Smenani band qilish",close:"Yopish",payQ:"Maoshni qanday olmoqchisiz?",
+pm_cash:"Joyida naqd",pm_cashS:"Smenadan so'ng biznesdan",pm_click:"Click",pm_clickS:"Click hamyoningizga",pm_payme:"Payme",pm_paymeS:"Payme hamyoningizga",pm_card:"Kartaga o'tkazma",pm_cardS:"Uzcard yoki Humo, ma'lumotlar tekshiruvda",
+rOk:"Men bu smena talablariga javob beraman va o'z vaqtida kelaman.",rReq:"Talablarga javob berishingizni tasdiqlang.",rFull:"Kechirasiz, bu smenada joy qolmadi.",
+confirm:"Bronni tasdiqlash",dNote:"Sinov versiyasi: bron shu qurilmada saqlanadi, to'lov ma'lumotlari yig'ilmaydi.",
+reserved:"Band qilindi",codeIs:"Joyingiz band qilindi. Sizning kodingiz:",done:"Tayyor",
+next:(pm,biz,ph)=>"Maosh olish usuli: "+pm+". Savollar bo'lsa, "+biz+" bilan "+ph+" raqami orqali bog'laning. Bir kun oldin eslatma olasiz.",
+som:"so'm",days:["Du","Se","Ch","Pa","Ju","Sh","Ya"],mon:["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"]
+},
+ru:{
+menuA:"Открыть меню аккаунта",navShifts:"Смены",navHow:"Как это работает",navTrust:"Доверие",navPricing:"Цены",navFaq:"Вопросы",postShift:"Разместить смену",signup:"Регистрация",login:"Войти",saveShift:"Сохранить",savedShift:"Сохранено",savedH:"Сохранённые смены",showingSaved:"Показаны ваши сохранённые смены.",showAll:"Показать все смены",noSaved:"Вы ещё не сохранили смены. Нажмите «Сохранить» на смене.",earnH:"История заработка",earned:"Заработано",thisMonth:"В этом месяце",noEarn:"Здесь появятся завершённые смены и заработок.",rateBiz:"Оценить бизнес",rateStu:"Оценить студента",rateT:n=>"Оценка: "+n,yourRating:"Ваша оценка",editRv:"Изменить",starsQ:"Как всё прошло?",starN:n=>n+" из 5 звёзд",reviewL:"Короткий отзыв (необязательно)",reviewPh:"Что было хорошо, а что можно улучшить?",sendReview:"Опубликовать отзыв",pickStars:"Выберите от 1 до 5 звёзд.",reviewsAbout:"Отзывы о вас",noReviews:"Отзывов пока нет. Они появляются после смен.",nReviews:n=>n+" "+ruPl(n,"отзыв","отзыва","отзывов"),bookingsH:"Брони на ваши смены",noBookings:"Пока никто не забронировал ваши смены.",publicNote:"Оценки и отзывы видны всем на этой странице.",sbGuest:"Зарегистрируйтесь, чтобы получить свой профиль, фото и панель.",photoAdd:"Добавить фото",photoChange:"Изменить фото",photoRemove:"Удалить фото",photoBad:"Выберите файл с изображением.",editProfile:"Редактировать профиль",myShifts:"Мои смены",deleteAcc:"Удалить аккаунт",delQ:"Удалить аккаунт Camelot?",delStu:"Профиль, фото и брони будут удалены. Это нельзя отменить.",delBiz:"Аккаунт, фото и ваши смены будут удалены. Это нельзя отменить.",cancel:"Отмена",saveChanges:"Сохранить изменения",stUpcoming:"Предстоящие смены",stEarn:"Ожидаемая оплата",stPosted:"Размещено смен",stBooked:"Забронировано мест",verifStu:"Проверка: принесите студенческий билет и паспорт",verifBiz:"Проверка: ожидаются документы компании",since:d=>"С нами с "+d,saved:"Сохранено.",aOne:e=>"У этого входа уже есть аккаунт Camelot ("+e+"). Войдите с этой почтой.",roNote:"Вы можете просматривать эту общую доску. Чтобы зарегистрироваться, размещать или бронировать смены, попросите команду Camelot пригласить вас редактором.",wFail:"Не сохранилось. Попробуйте ещё раз чуть позже.",syncLoad:"Загружаем общие смены…",syncOk:"Общая доска: все, кто открывает страницу, видят одни и те же смены и брони.",syncFail:"Общие смены сейчас недоступны. Показаны примеры.",aNoteS:"Демо-версия: письма не отправляются. Аккаунт привязан к вашему входу в Claude.",langAria:"Язык",tabUp:"Регистрация",tabIn:"Вход",upH:"Создайте аккаунт Camelot",inH:"Вход в Camelot",accH:"Ваш аккаунт",signAs:"Зарегистрироваться как",roleStudent:"Студент",roleStudentS:"Искать и бронировать смены",roleBiz:"Владелец бизнеса",roleBizS:"Размещать смены и находить студентов",email:"Эл. почта",adult18:"Мне 18 лет или больше.",create:"Создать аккаунт",aNeed:"Укажите имя и правильный адрес эл. почты.",aEmail:"Укажите правильный адрес эл. почты.",aAdult:"Студентам Camelot должно быть 18 лет или больше.",aExists:"С этой почтой аккаунт уже есть. Войдите.",aNone:"На этом устройстве нет аккаунта с этой почтой. Сначала зарегистрируйтесь.",aNote:"Демо-версия: письма не отправляются, аккаунты хранятся на этом устройстве.",logout:"Выйти",goMine:"Перейти в «Ваш Camelot»",needStudent:"Чтобы бронировать смены и вести профиль, зарегистрируйтесь или войдите как студент.",needBiz:"Чтобы размещать смены, зарегистрируйтесь или войдите как владелец бизнеса.",asStudent:"Регистрация для студента",asBiz:"Регистрация для бизнеса",whyStudent:"Чтобы забронировать смену, зарегистрируйтесь или войдите как студент.",whyBiz:"Чтобы разместить смену, зарегистрируйтесь или войдите как владелец бизнеса.",signedAs:(r)=>"Вы вошли как "+r.toLowerCase(),welcome:n=>"Добро пожаловать, "+n+".",
+heroH:"Короткие оплачиваемые смены для студентов в свободное от учёбы время.",
+heroLead:"Кафе, магазины и организаторы мероприятий в Ташкенте размещают смены на несколько часов. Проверенные студенты бронируют место, выбирают способ получения оплаты и выходят на смену. Бизнес получает надёжных помощников без долгого найма.",
+statOpen:"открытых смен на этой неделе",statPlaces:"свободных мест для брони",
+searchPh:"Поиск смен, например: кафе, мероприятие, Чиланзар",searchAria:"Поиск смен",areaAria:"Район",whenAria:"Когда",sortAria:"Сортировка",typeAria:"Тип работы",
+anyArea:"Любой район",anyDay:"Любой день",today:"Сегодня",tomorrow:"Завтра",weekend:"В эти выходные",sortDate:"Сначала ближайшие",sortPay:"Выше оплата в час",
+allWork:"Все работы",cat_food:"Кафе и еда",cat_shop:"Магазины и склад",cat_events:"Мероприятия",cat_courier:"Курьерская помощь",cat_cleaning:"Уборка",cat_office:"Помощь в офисе",
+count:n=>n+" "+ruPl(n,"открытая смена","открытые смены","открытых смен"),
+sampleNote:"Объявления в этой версии являются примерами. Компании, оплата и номера телефонов вымышлены, номера с 555 никуда не звонят.",
+when:"Когда",payLbl:"Оплата за смену",perHour:x=>"около "+x+" в час",hShort:"ч",areaL:"Район",callLbl:"Номер для связи",reqAria:"Требования",noReq:"Особых требований нет",
+left:(l,s)=>"Свободно "+l+" из "+s,full:"Мест нет, позвоните, чтобы попасть в резерв",call:"Позвонить",remove:"Удалить",reserve:"Забронировать",booked:"Вы забронировали",
+empty:"Нет смен по этим фильтрам. Попробуйте другой район или день.",todayP:"Сегодня",tomorrowP:"Завтра",
+meH:"Ваш Camelot",meLead:"Заполните профиль студента один раз, следите за забронированными сменами и размещайте смены, если у вас бизнес.",
+profH:"Профиль студента",fullName:"Полное имя",uni:"Университет",uniPh:"например, NewUU",year:"Курс",y1:"1 курс",y2:"2 курс",y3:"3 курс",y4:"4 курс",y5:"Магистратура",
+phone:"Телефон",freeDays:"Дни, когда вы обычно свободны",skills:"Навыки и языки",skillsPh:"например: узбекский, русский, английский, бариста",
+adult:"Мне 18 лет или больше, и я принесу студенческий билет и паспорт на проверку.",save:"Сохранить профиль",
+pNeed:"Укажите имя и телефон.",pAdult:"Camelot для студентов от 18 лет.",pSaved:"Профиль сохранён. Данные подставятся при бронировании.",
+resH:"Мои брони",resEmpty:"Вы ещё не бронировали смены. Выберите смену выше.",paidBy:m=>"Оплата: "+m,questions:"Вопросы: ",cancelRes:"Отменить бронь",
+jobTitle:"Название работы",jobTitlePh:"например, помощник в кафе",bizName:"Название компании",type:"Тип работы",date:"Дата",start:"Начало",end:"Конец",places:"Мест",
+payF:"Оплата за всю смену, сум",reqL:"Требования",oneLine:"по одному в строке",reqPh:"От 18 лет\nГоворит на узбекском и русском\nЧёрная одежда",callF:"Номер для связи со студентами",publish:"Опубликовать смену",
+jNeed:"Заполните все поля, кроме требований.",jDate:"Выберите сегодняшнюю или более позднюю дату.",jPay:"Укажите оплату за смену.",jLive:"Ваша смена опубликована.",
+deviceNote:"В этой демо-версии профиль, брони и смены хранятся только на этом устройстве, деньги не переводятся.",
+howH:"Как работает Camelot",howLead:"Одна площадка, две стороны. У каждой смены заранее указаны время, место, задача, требования и оплата.",
+forStudents:"Студентам",forBiz:"Бизнесу",
+s1b:"Создайте профиль и пройдите проверку",s1s:"Один раз покажите студенческий билет и паспорт, и можно бронировать.",
+s2b:"Выбирайте смены под своё расписание",s2s:"Фильтруйте по району, дню и типу работы и сначала читайте требования.",
+s3b:"Бронируйте и выбирайте способ оплаты",s3s:"Наличными на месте, Click, Payme или переводом на карту Uzcard или Humo.",
+s4b:"Отработайте смену и получите оценку",s4s:"Напоминание придёт накануне. Хорошие оценки открывают больше смен.",
+b1b:"Разместите смену за пару минут",b1s:"Укажите время, место, задачу, требования, оплату и номер для связи.",
+b2b:"Получите подходящих проверенных студентов",b2s:"Первыми смену видят студенты рядом, свободные в это время.",
+b3b:"Всегда есть замена",b3s:"Если кто-то отменит поздно, место предложат следующему студенту из резерва.",
+b4b:"Оценивайте и приглашайте снова",b4s:"Оценивайте каждого студента и приглашайте понравившихся снова.",
+trustH:"Доверие и безопасность на каждой смене",trustLead:"Короткие смены работают, только когда стороны могут положиться друг на друга.",
+t1h:"Проверенные студенты",t1p:"Каждого студента проверяют по студенческому билету и паспорту, возраст от 18 лет.",
+t2h:"Взаимные оценки",t2p:"После каждой смены студенты оценивают бизнес, а бизнес оценивает студентов.",
+t3h:"Резерв на замену",t3p:"У каждой смены есть резервный список, и поздняя отмена не оставит бизнес без людей.",
+t4h:"Честные объявления",t4p:"Бизнес обязан указывать реальную задачу, требования и оплату. Студенты, пропускающие смены, теряют доступ.",
+priceH:"Бизнес платит только за состоявшиеся смены",priceLead:"Без подписки и платы за размещение. Camelot получает сервисный сбор, когда смена завершена.",
+students:"Студенты",free:"Бесплатно",freeSub:"регистрация, бронь и работа",sp1:"Вся указанная оплата ваша",sp2:"Вы выбираете способ оплаты",sp3:"Рейтинг открывает больше работы",
+businesses:"Бизнес",perShift:"За смену",perShiftSub:"сервисный сбор за каждую завершённую смену",bp1:"Размещение смен бесплатно",bp2:"Без ежемесячной оплаты и договора",bp3:"Проверка, подбор и резерв включены",
+splitAria:"Как делится оплата за смену",splitA:"Оплата студенту",splitB:"Сбор Camelot",splitP:"Бизнес оплачивает смену и сервисный сбор Camelot. Студент получает сумму, указанную при бронировании.",
+whyH:"Почему сейчас и в Узбекистане",whyLead:"Всё необходимое уже есть. Не хватает надёжного способа соединить стороны на несколько часов.",
+w1h:"Молодые студенты",w1p:"Студенты хотят оплачиваемую работу между парами и экзаменами, а не полный день.",
+w2h:"Загруженные кафе, магазины и мероприятия",w2p:"У сферы услуг пики в выходные, праздники и распродажи, и дополнительные люди нужны только на эти часы.",
+w3h:"Люди уже платят с телефона",w3p:"Click и Payme стали частью повседневной жизни, поэтому оплата за смену проста.",
+fitH:"Чем Camelot отличается",jobBoards:"Сайты вакансий",chatCh:"Чаты с вакансиями",r1:"Для смен на несколько часов",r2:"Проверенные студенты",r3:"Взаимные оценки",r4:"Замена при отмене",yes:"Да",no:"Нет",sometimes:"Иногда",
+faqH:"Частые вопросы",
+q1:"Кто может работать через Camelot?",a1:"Студенты вузов от 18 лет, прошедшие проверку по студенческому билету и паспорту.",
+q2:"Как я получу оплату?",a2:"При бронировании вы выбираете наличные на месте, Click, Payme или перевод на карту Uzcard или Humo. Вы получаете сумму, указанную в смене.",
+q3:"Можно ли отменить бронь?",a3:"Да. Отменяйте как можно раньше, чтобы место досталось следующему студенту из резерва. Поздняя отмена снижает рейтинг.",
+q4:"Сколько это стоит бизнесу?",a4:"Размещение бесплатно. Бизнес платит оплату смены и сервисный сбор только после её завершения.",
+q5:"Что если студент не придёт?",a5:"У каждой смены есть резерв. Место предложат следующему студенту, а пропустивший теряет рейтинг, а при повторных пропусках и доступ.",
+q6:"Куда звонить по поводу смены?",a6:"В каждом объявлении указан номер бизнеса для вопросов о задаче, месте или дресс-коде.",
+tagline:"Площадка смен для студентов, сделано в Ташкенте.",explore:"Разделы",openShifts:"Открытые смены",contact:"Связаться с командой",emailL:"Эл. почта:",phoneL:"Телефон:",sampleTag:"(пример)",city:"Ташкент, Узбекистан",
+dTitle:"Забронировать смену",close:"Закрыть",payQ:"Как вы хотите получить оплату?",
+pm_cash:"Наличными на месте",pm_cashS:"От бизнеса после смены",pm_click:"Click",pm_clickS:"На кошелёк Click",pm_payme:"Payme",pm_paymeS:"На кошелёк Payme",pm_card:"Перевод на карту",pm_cardS:"Uzcard или Humo, данные при проверке",
+rOk:"Я соответствую требованиям смены и приду вовремя.",rReq:"Подтвердите, что соответствуете требованиям.",rFull:"Извините, на эту смену мест больше нет.",
+confirm:"Подтвердить бронь",dNote:"Демо-версия: бронь сохраняется на этом устройстве, платёжные данные не собираются.",
+reserved:"Забронировано",codeIs:"Место забронировано. Ваш код:",done:"Готово",
+next:(pm,biz,ph)=>"Способ оплаты: "+pm+". С вопросами звоните в "+biz+" по номеру "+ph+". Накануне придёт напоминание.",
+som:"сум",days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],mon:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]
+}};
+
+const AREAS=["Chilonzor","Yunusobod","Mirzo Ulug'bek","Yakkasaroy","Shayxontohur","Mirobod","Sergeli"];
+const AREA_RU={"Chilonzor":"Чиланзар","Yunusobod":"Юнусабад","Mirzo Ulug'bek":"Мирзо-Улугбек","Yakkasaroy":"Яккасарай","Shayxontohur":"Шайхантахур","Mirobod":"Мирабад","Sergeli":"Сергели"};
+const CATS=["food","shop","events","courier","cleaning","office"];
+const DAYKEYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const PMS=["cash","click","payme","card"];
+
+const store={get(k,d){try{const v=localStorage.getItem('camelot.v1.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('camelot.v1.'+k,JSON.stringify(v))}catch(e){}}};
+let L=store.get('lang',null);
+if(!T[L]){const n=(navigator.language||'').toLowerCase();L=n.startsWith('ru')?'ru':n.startsWith('uz')?'uz':'en'}
+const t=(k,...a)=>{const v=(T[L]&&T[L][k]!==undefined)?T[L][k]:T.en[k];return typeof v==='function'?v(...a):(v??k)};
+const tx=o=>o&&typeof o==='object'&&!Array.isArray(o)?(o[L]??o.en):o;
+const areaName=a=>L==='ru'?(AREA_RU[a]||a):a;
+const catName=c=>CATS.includes(c)?t('cat_'+c):c;
+const pmName=p=>PMS.includes(p)?t('pm_'+p):p;
+
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);
+const plus=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' ')+' '+t('som');
+const hours=(a,b)=>{const[h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let m=(h2*60+m2)-(h1*60+m1);if(m<=0)m+=1440;return m/60};
+const fmtDate=s=>{const d=parse(s),diff=Math.round((d-today)/864e5);const wd=t('days')[(d.getDay()+6)%7];const base=wd+', '+d.getDate()+' '+t('mon')[d.getMonth()];return diff===0?t('todayP')+', '+base:diff===1?t('tomorrowP')+', '+base:base};
+const telHref=p=>'tel:'+String(p).replace(/[^\d+]/g,'');
+
+const S=(en,uz,ru)=>({en,uz,ru});
+const SAMPLE=[
+ {id:'s1',title:S('Café helper','Kafe yordamchisi','Помощник в кафе'),biz:'Chinor Coffee',sample:1,cat:'food',area:"Mirzo Ulug'bek",date:plus(1),start:'10:00',end:'14:00',pay:120000,spots:3,taken:1,phone:'+998 00 555 01 01',
+  req:S(['18 or over','Speaks Uzbek and Russian','Clean black clothing','Can stand for 4 hours'],['18 yoshdan katta',"O'zbek va rus tillarini biladi",'Toza qora kiyim',"4 soat tik turib ishlay oladi"],['От 18 лет','Говорит на узбекском и русском','Чистая чёрная одежда','Может стоять 4 часа'])},
+ {id:'s2',title:S('Registration desk',"Ro'yxatga olish stoli",'Стойка регистрации'),biz:'Silk Hall Events',sample:1,cat:'events',area:'Yunusobod',date:plus(2),start:'09:00',end:'13:00',pay:150000,spots:4,taken:2,phone:'+998 00 555 01 02',
+  req:S(['English at conversation level','Friendly with guests','White shirt'],["Ingliz tili so'zlashuv darajasida",'Mehmonlarga xushmuomala',"Oq ko'ylak"],['Разговорный английский','Приветлив с гостями','Белая рубашка'])},
+ {id:'s3',title:S('Stock and shelf help','Ombor va javon yordamchisi','Помощь со складом и полками'),biz:'Navo Market',sample:1,cat:'shop',area:'Chilonzor',date:plus(0),start:'18:00',end:'22:00',pay:110000,spots:2,taken:0,phone:'+998 00 555 01 03',
+  req:S(['Can lift boxes up to 10 kg','Attention to detail'],["10 kg gacha quti ko'tara oladi",'Diqqatli'],['Может поднимать коробки до 10 кг','Внимательность к деталям'])},
+ {id:'s4',title:S('Courier helper on foot','Piyoda kuryer yordamchisi','Пеший курьер-помощник'),biz:'Bozor Express',sample:1,cat:'courier',area:'Yakkasaroy',date:plus(3),start:'12:00',end:'16:00',pay:130000,spots:2,taken:1,phone:'+998 00 555 01 04',
+  req:S(['Smartphone with mobile data','Knows the Yakkasaroy area','Comfortable walking'],['Mobil internetli smartfon','Yakkasaroy tumanini biladi',"Ko'p yurishga tayyor"],['Смартфон с мобильным интернетом','Знает район Яккасарай','Готов много ходить'])},
+ {id:'s5',title:S('Weekend brunch server','Dam olish kuni nonushta ofitsianti','Официант на бранче в выходной'),biz:'Bahor Kitchen',sample:1,cat:'food',area:'Mirobod',date:plus(4),start:'09:00',end:'15:00',pay:190000,spots:2,taken:0,phone:'+998 00 555 01 05',
+  req:S(['Some café or service experience','Speaks Uzbek and Russian','Careful with food hygiene'],['Kafe yoki xizmat sohasida biroz tajriba',"O'zbek va rus tillarini biladi","Oziq-ovqat gigiyenasiga rioya qiladi"],['Небольшой опыт в кафе или сервисе','Говорит на узбекском и русском','Соблюдает гигиену питания'])},
+ {id:'s6',title:S('Office archive helper','Ofis arxivi yordamchisi','Помощник с офисным архивом'),biz:'Ipak Consulting',sample:1,cat:'office',area:'Shayxontohur',date:plus(2),start:'14:00',end:'18:00',pay:120000,spots:1,taken:0,phone:'+998 00 555 01 06',
+  req:S(['Basic Excel','Careful with documents'],["Excelni boshlang'ich darajada biladi",'Hujjatlar bilan ehtiyotkor'],['Базовый Excel','Аккуратен с документами'])},
+ {id:'s7',title:S('After-event cleaning','Tadbirdan keyingi tozalash','Уборка после мероприятия'),biz:'Silk Hall Events',sample:1,cat:'cleaning',area:'Yunusobod',date:plus(2),start:'19:00',end:'22:00',pay:100000,spots:4,taken:1,phone:'+998 00 555 01 02',
+  req:S(['Team player','Can work until 22:00'],['Jamoada ishlay oladi','22:00 gacha ishlay oladi'],['Умеет работать в команде','Может работать до 22:00'])},
+ {id:'s8',title:S('Sale day cashier helper','Chegirma kuni kassir yordamchisi','Помощник кассира в день распродажи'),biz:'Moda Line',sample:1,cat:'shop',area:'Sergeli',date:plus(5),start:'11:00',end:'17:00',pay:170000,spots:3,taken:1,phone:'+998 00 555 01 07',
+  req:S(['Good with numbers','Polite with customers','Speaks Uzbek and Russian'],['Raqamlar bilan yaxshi ishlaydi','Xaridorlarga xushmuomala',"O'zbek va rus tillarini biladi"],['Хорошо считает','Вежлив с покупателями','Говорит на узбекском и русском'])}
+];
+
+const OLDCAT={"Café and food":"food","Shops and stock":"shop","Events":"events","Courier help":"courier","Cleaning":"cleaning","Office help":"office"};
+const OLDPM={"Cash on site":"cash","Click":"click","Payme":"payme","Card transfer (Uzcard or Humo)":"card"};
+let posted=store.get('posted',[]).filter(j=>j&&j.owner&&j.date>=plus(-90)).map(j=>({...j,cat:OLDCAT[j.cat]||j.cat}));
+let res=store.get('res',[]).filter(r=>r&&(r.who||r.email)).map(r=>({...r,who:r.who||r.email,pm:OLDPM[r.pm]||r.pm}));
+let mode='local',DB=null,UID=null,canWrite=true,dbProf=null;
+let reviews=store.get('reviews',[]).filter(v=>v&&v.id);
+const bizKey=j=>j.sample?'sample:'+j.biz:j.owner;
+const hashId=x=>{let h=5381;for(const c of x)h=((h*33)^c.charCodeAt(0))>>>0;return 'v'+h.toString(36)+x.length.toString(36)};
+const rateOf=k=>{const l=reviews.filter(v=>v.about===k);return l.length?{avg:l.reduce((s,v)=>s+v.stars,0)/l.length,n:l.length}:null};
+const myReview=(jobId,about)=>{const k=whoKey();return k?reviews.find(v=>v.by===k&&v.jobId===jobId&&v.about===about)||null:null};
+const savedIds=()=>{const p=prof();return me()&&Array.isArray(p.saved)?p.saved.filter(x=>typeof x==='string'):[]};
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const isDone=j=>j.date<iso(today)||(j.date===iso(today)&&j.end>j.start&&j.end<=nowHM());
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+let accounts=store.get('accounts',[]);
+let session=store.get('session','');
+let profiles=store.get('profiles',{});
+const me=()=>accounts.find(a=>a.email===session)||null;
+const isStudent=()=>{const a=me();return !!a&&a.role==='student'};
+const isBiz=()=>{const a=me();return !!a&&a.role==='biz'};
+const prof=()=>{const a=me();return a?(profiles[a.email]||{name:a.name,uni:a.org,adult:a.adult}):{}};
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+let cat='';let accountsReady=false;let savedOnly=false;
+
+const $=id=>document.getElementById(id);
+const jobs=()=>SAMPLE.concat(posted);
+const mineCount=id=>res.filter(r=>r.jobId===id).length;
+const whoKey=()=>{const a=me();return a?(mode==='db'?UID:a.email):null};
+const myRes=()=>{const a=me();return a&&a.role==='student'?res.filter(r=>r.who===whoKey()):[]};
+const iBooked=id=>myRes().some(r=>r.jobId===id);
+const isMine=j=>{const a=me();return !!(a&&a.role==='biz'&&j.owner===whoKey())};
+const left=j=>Math.max(0,j.spots-j.taken-mineCount(j.id));
+const bizName=j=>j.sample?j.biz+' '+t('sampleTag'):j.biz;
+
+const phoneSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.5l3 3-1.8 2a10 10 0 0 0 5.8 5.8l2-1.8 3 3-1.7 2.5c-7 0-13.3-6.3-13.3-13.3z" fill="currentColor"/></svg>';
+
+function buildControls(){
+  const a=$('area').value,ja=$('j-area').value,jc=$('j-cat').value;
+  $('area').innerHTML=`<option value="">${esc(t('anyArea'))}</option>`+AREAS.map(x=>`<option value="${esc(x)}">${esc(areaName(x))}</option>`).join('');
+  $('area').value=a;
+  $('j-area').innerHTML=AREAS.map(x=>`<option value="${esc(x)}">${esc(areaName(x))}</option>`).join('');
+  if(ja)$('j-area').value=ja;
+  $('j-cat').innerHTML=CATS.map(c=>`<option value="${c}">${esc(t('cat_'+c))}</option>`).join('');
+  if(jc)$('j-cat').value=jc;
+  $('cats').innerHTML=[''].concat(CATS).map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat?'true':'false'}">${esc(c?t('cat_'+c):t('allWork'))}</button>`).join('');
+  const on=[...$('days').querySelectorAll('input:checked')].map(i=>i.value);
+  const sel=on.length?on:(prof().days||[]);
+  $('days').innerHTML=DAYKEYS.map((d,i)=>`<label><input type="checkbox" value="${d}"${sel.includes(d)?' checked':''}>${esc(t('days')[i])}</label>`).join('');
+}
+
+function applyLang(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=t(el.dataset.tp)});
+  document.querySelectorAll('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta))});
+  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L?'true':'false'));
+  $('d-title').textContent=$('d-done').hidden?t('dTitle'):t('reserved');
+  buildControls();render();
+  if(cur&&!$('d-body').hidden)fillSum();
+  if(typeof updateAuthUI==='function'&&accountsReady){updateAuthUI();const w=$('a-why');if(w.dataset.t)w.textContent=t(w.dataset.t);if(adlg.open)authView(aView)}
+}
+
+function render(){
+  const q=$('q').value.trim().toLowerCase(),area=$('area').value,when=$('when').value,sort=$('sort').value;
+  const sv=savedIds();
+  $('svbar').hidden=!savedOnly;
+  let list=jobs().filter(j=>{
+    if(j.date<iso(today))return false;
+    if(savedOnly&&!sv.includes(j.id))return false;
+    if(cat&&j.cat!==cat)return false;
+    if(area&&j.area!==area)return false;
+    if(q){const hay=[tx(j.title),j.biz,j.area,areaName(j.area),catName(j.cat),(tx(j.req)||[]).join(' ')].concat(j.sample?[j.title.en,j.title.uz,j.title.ru]:[]).join(' ').toLowerCase();if(!hay.includes(q))return false}
+    const d=parse(j.date),diff=Math.round((d-today)/864e5);
+    if(when==='today'&&diff!==0)return false;
+    if(when==='tomorrow'&&diff!==1)return false;
+    if(when==='weekend'&&!(diff>=0&&diff<7&&(d.getDay()===0||d.getDay()===6)))return false;
+    return true});
+  list.sort(sort==='pay'?(a,b)=>b.pay/hours(b.start,b.end)-a.pay/hours(a.start,a.end):(a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  $('count').textContent=t('count',list.length);
+  $('list').innerHTML=list.length?list.map(j=>{
+    const l=left(j),h=hours(j.start,j.end),booked=iBooked(j.id),mine=isMine(j),fill=Math.round(100*(j.spots-l)/j.spots),req=tx(j.req)||[];
+    return `<article class="job${mine?' mine':''}">
+      <div class="t"><div><h3>${esc(tx(j.title))}</h3><p class="biz">${esc(bizName(j))}${(rt=>rt?` <span class="stars" title="${esc(t('nReviews',rt.n))}">★ ${rt.avg.toFixed(1)} <small>(${rt.n})</small></span>`:'')(rateOf(bizKey(j)))}</p></div><span class="tag">${esc(catName(j.cat))}</span></div>
+      <div class="meta">
+        <div><small>${esc(t('when'))}</small><b>${esc(fmtDate(j.date))}</b><span>${esc(j.start)}–${esc(j.end)} · ${h%1?h.toFixed(1):h} ${esc(t('hShort'))}</span></div>
+        <div class="pay"><small>${esc(t('payLbl'))}</small><b>${esc(money(j.pay))}</b><span>${esc(t('perHour',money(j.pay/h)))}</span></div>
+        <div><small>${esc(t('areaL'))}</small><b>${esc(areaName(j.area))}</b></div>
+        <div><small>${esc(t('callLbl'))}</small><b>${esc(j.phone)}</b></div>
+      </div>
+      <ul class="req" aria-label="${esc(t('reqAria'))}">${(req.length?req:[t('noReq')]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+      <div class="spots"><i><span style="width:${fill}%"></span></i>${esc(l?t('left',l,j.spots):t('full'))}</div>
+      <div class="acts">
+        <a class="call" href="${esc(telHref(j.phone))}">${phoneSvg}${esc(t('call'))}</a>
+        ${isBiz()||RO()?'':`<button class="sv" type="button" data-save="${esc(j.id)}" aria-pressed="${sv.includes(j.id)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h9v13L8 11l-4.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>${esc(t(sv.includes(j.id)?'savedShift':'saveShift'))}</button>`}
+        ${mine?`<button class="btn g s" type="button" data-del="${esc(j.id)}">${esc(t('remove'))}</button>`:''}
+        ${booked?`<span class="booked">${esc(t('booked'))}</span>`:`<button class="btn p s" type="button" data-res="${esc(j.id)}"${l?'':' disabled'}>${esc(t('reserve'))}</button>`}
+      </div>
+    </article>`}).join(''):`<p class="empty">${esc(t(savedOnly?'noSaved':'empty'))}</p>`;
+  const week=jobs().filter(j=>{const d=Math.round((parse(j.date)-today)/864e5);return d>=0&&d<7});
+  $('s-open').textContent=week.length;
+  $('s-places').textContent=week.reduce((s,j)=>s+left(j),0);
+  renderRes();
+  if(accountsReady)renderSide();
+}
+
+function rateLine(j,about,name,key){
+  if(RO())return '';
+  const mv=myReview(j.id,about);
+  const b=`<button type="button" data-rate="${esc(j.id)}" data-about="${esc(about)}" data-name="${esc(name)}">${esc(mv?t('editRv'):t(key))}</button>`;
+  return `<span class="rl">${mv?`<span>${esc(t('yourRating'))}: <span class="stars" aria-label="${esc(t('starN',mv.stars))}">${starStr(mv.stars)}</span></span>`:''}${b}</span>`;
+}
+function renderRes(){
+  const all=jobs(),a=me(),biz=!!a&&a.role==='biz';
+  $('res-h').textContent=t(biz?'bookingsH':'resH');
+  let html='',n=0;
+  if(biz){
+    const mine=all.filter(isMine);
+    const items=res.map(r=>({r,j:mine.find(j=>j.id===r.jobId)})).filter(x=>x.j);
+    n=items.length;
+    html=items.map(({r,j})=>`<li><b>${esc(r.name||'—')}</b><span>${esc(tx(j.title))}</span><span>${esc(fmtDate(j.date))}, ${esc(j.start)}–${esc(j.end)}</span><span>${esc(t('paidBy',pmName(r.pm)))}</span>${(rt=>rt?`<span class="stars">★ ${rt.avg.toFixed(1)} <small>(${rt.n})</small></span>`:'')(rateOf(r.who))}${rateLine(j,r.who,r.name||'—','rateStu')}</li>`).join('');
+  }else{
+    const items=myRes().map(r=>({r,j:all.find(j=>j.id===r.jobId)})).filter(x=>x.j);
+    n=items.length;
+    html=items.map(({r,j})=>`<li><span class="code">${esc(r.code)}</span><b>${esc(tx(j.title))}</b><span>${esc(bizName(j))} · ${esc(areaName(j.area))}</span><span>${esc(fmtDate(j.date))}, ${esc(j.start)}–${esc(j.end)}</span><span>${esc(money(j.pay))} · ${esc(t('paidBy',pmName(r.pm)))}</span><span>${esc(t('questions'))}${esc(j.phone)}</span>${rateLine(j,bizKey(j),bizName(j),'rateBiz')}<button type="button" data-cancel="${esc(r.code)}">${esc(t('cancelRes'))}</button></li>`).join('');
+  }
+  $('res-empty').hidden=n>0;$('res-empty').textContent=t(biz?'noBookings':'resEmpty');
+  $('res').innerHTML=html;
+}
+
+const dlg=$('dlg');let cur=null;
+const openDlg=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+const closeDlg=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+function fillSum(){$('d-sum').innerHTML=`<b>${esc(tx(cur.title))}</b><span>${esc(bizName(cur))} · ${esc(areaName(cur.area))}</span><span>${esc(fmtDate(cur.date))}, ${esc(cur.start)}–${esc(cur.end)} · ${esc(money(cur.pay))}</span>`}
+
+/* events */
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!T[b.dataset.l])return;L=b.dataset.l;store.set('lang',L);applyLang()});
+['q','area','when','sort'].forEach(id=>$(id).addEventListener('input',render));
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render()});
+$('list').addEventListener('click',e=>{
+  const sb=e.target.closest('[data-save]');if(sb){toggleSave(sb.dataset.save);return}
+  const r=e.target.closest('[data-res]'),d=e.target.closest('[data-del]');
+  if(d){delShift(d.dataset.del);return}
+  if(!r)return;
+  if(RO()){openAuth('up','student','');return}
+  if(!isStudent()){openAuth('up','student','whyStudent');return}
+  cur=jobs().find(j=>j.id===r.dataset.res);if(!cur)return;
+  fillSum();
+  const pr=prof();
+  $('r-name').value=pr.name||'';$('r-phone').value=pr.phone||'';$('r-uni').value=pr.uni||'';
+  $('r-ok').checked=false;$('r-msg').textContent='';
+  $('d-body').hidden=false;$('d-done').hidden=true;$('d-title').textContent=t('dTitle');
+  openDlg();
+});
+$('d-x').addEventListener('click',closeDlg);
+$('d-ok').addEventListener('click',closeDlg);
+$('rf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('r-name').value.trim(),phone=$('r-phone').value.trim();
+  if(!name||!phone){$('r-msg').textContent=t('pNeed');(name?$('r-phone'):$('r-name')).focus();return}
+  if(!$('r-ok').checked){$('r-msg').textContent=t('rReq');$('r-ok').focus();return}
+  if(!cur||left(cur)<1){$('r-msg').textContent=t('rFull');return}
+  if(!isStudent()){closeDlg();openAuth('in','student','whyStudent');return}
+  const pm=(dlg.querySelector('input[name=pm]:checked')||{}).value||'cash';
+  const code='CAM-'+String(Math.floor(1000+Math.random()*9000));
+  const btn=e.submitter||$('rf').querySelector('button[type=submit]');btn.disabled=true;
+  try{await saveRes({code,jobId:cur.id,who:whoKey(),name,pm,at:Date.now()})}catch(err){btn.disabled=false;$('r-msg').textContent=t('wFail');return}
+  btn.disabled=false;
+  if(!prof().phone){saveProfile({...prof(),name,phone,uni:$('r-uni').value.trim()}).catch(()=>{});}
+  $('d-code').textContent=code;
+  $('d-next').textContent=t('next',pmName(pm),bizName(cur),cur.phone);
+  $('d-title').textContent=t('reserved');$('d-body').hidden=true;$('d-done').hidden=false;
+  render();$('d-ok').focus();
+});
+$('res').addEventListener('click',e=>{const rb=e.target.closest('[data-rate]');if(rb){openReview(rb.dataset.rate,rb.dataset.about,rb.dataset.name);return}const b=e.target.closest('[data-cancel]');if(!b)return;delRes(b.dataset.cancel)});
+
+function fillProfile(){
+  const profile=prof();
+  $('p-name').value=profile.name||'';$('p-uni').value=profile.uni||'';$('p-phone').value=profile.phone||'';$('p-skills').value=profile.skills||'';
+  $('p-year').value=profile.year||'y1';$('p-18').checked=!!profile.adult;$('p-msg').textContent='';
+  $('days').querySelectorAll('input').forEach(i=>i.checked=(profile.days||[]).includes(i.value));
+}
+$('pf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('p-name').value.trim(),phone=$('p-phone').value.trim();
+  if(!name||!phone){$('p-msg').textContent=t('pNeed');return}
+  if(!$('p-18').checked){$('p-msg').textContent=t('pAdult');return}
+  if(!isStudent()){openAuth('up','student','whyStudent');return}
+  const a=me();
+  try{
+    await saveProfile({...prof(),name,phone,uni:$('p-uni').value.trim(),year:$('p-year').value,skills:$('p-skills').value.trim(),adult:true,days:[...$('days').querySelectorAll('input:checked')].map(i=>i.value)});
+    if(a.name!==name||a.org!==$('p-uni').value.trim())await saveAccount({...a,name,org:$('p-uni').value.trim()});
+  }catch(err){$('p-msg').textContent=t('wFail');return}
+  updateAuthUI();
+  $('p-msg').textContent=t('pSaved');
+});
+
+$('j-date').min=iso(today);$('j-date').value=plus(1);
+$('jf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  if(RO()){openAuth('up','biz','');return}
+  if(!isBiz()){openAuth('up','biz','whyBiz');return}
+  const need=['j-title','j-biz','j-date','j-start','j-end','j-spots','j-pay','j-phone'].find(id=>!v(id));
+  if(need){$('j-msg').textContent=t('jNeed');$(need).focus();return}
+  if(v('j-date')<iso(today)){$('j-msg').textContent=t('jDate');$('j-date').focus();return}
+  const spots=Math.max(1,Math.min(50,parseInt(v('j-spots'),10)||1)),pay=Math.max(0,parseInt(v('j-pay'),10)||0);
+  if(!pay){$('j-msg').textContent=t('jPay');$('j-pay').focus();return}
+  const j={id:'p'+Date.now()+Math.floor(Math.random()*1000),owner:whoKey(),title:v('j-title'),biz:v('j-biz'),cat:$('j-cat').value,area:$('j-area').value,date:v('j-date'),start:v('j-start'),end:v('j-end'),pay,spots,taken:0,phone:v('j-phone'),req:v('j-req').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8)};
+  try{await saveShift(j)}catch(err){$('j-msg').textContent=t('wFail');return}
+  $('jf').reset();$('j-date').value=plus(1);$('j-biz').value=me().org||'';
+  $('j-msg').textContent=t('jLive');
+  cat='';
+  buildControls();render();
+});
+
+/* data layer: on this device, or shared through the page's database */
+const RO=()=>mode==='db'&&!canWrite;
+const isStr=x=>typeof x==='string';
+const reTime=/^\d\d:\d\d$/,reDate=/^\d{4}-\d{2}-\d{2}$/;
+function cleanShift(id,d){
+  if(!d||!isStr(d.title)||!isStr(d.biz)||!isStr(d.date)||!reDate.test(d.date)||!isStr(d.start)||!reTime.test(d.start)||!isStr(d.end)||!reTime.test(d.end))return null;
+  const pay=Number(d.pay),spots=Number(d.spots);
+  if(!(pay>0)||!(spots>=1&&spots<=50))return null;
+  return {id,owner:isStr(d.owner)?d.owner:'',title:d.title.slice(0,80),biz:d.biz.slice(0,80),cat:isStr(d.cat)?d.cat:'',area:isStr(d.area)?d.area:'',date:d.date,start:d.start,end:d.end,pay,spots:Math.floor(spots),taken:0,phone:isStr(d.phone)?d.phone.slice(0,30):'',req:Array.isArray(d.req)?d.req.filter(isStr).slice(0,8).map(x=>x.slice(0,120)):[]};
+}
+function cleanRes(id,d){
+  if(!d||!isStr(d.jobId)||!isStr(d.who))return null;
+  return {code:isStr(d.code)?d.code:id,jobId:d.jobId,who:d.who,name:isStr(d.name)?d.name:'',pm:isStr(d.pm)?d.pm:'cash',at:Number(d.at)||0};
+}
+function cleanReview(id,d){
+  const st=Number(d&&d.stars);
+  if(!d||!isStr(d.about)||!isStr(d.by)||!isStr(d.jobId)||!(st>=1&&st<=5))return null;
+  return {id,about:d.about,aboutName:isStr(d.aboutName)?d.aboutName.slice(0,80):'',by:d.by,byName:isStr(d.byName)?d.byName.slice(0,80):'',byRole:d.byRole==='biz'?'biz':'student',stars:Math.round(st),text:isStr(d.text)?d.text.slice(0,300):'',jobId:d.jobId,at:Number(d.at)||0};
+}
+async function saveReview(v){
+  if(mode==='db'){const {id,...body}=v;try{await DB.doc('reviews/'+id).set(body)}catch(e){markRO(e);throw e}}
+  else{reviews=reviews.filter(x=>x.id!==v.id).concat(v);store.set('reviews',reviews);render()}
+}
+const aPath=()=>'data/users/'+UID+'/account',pPath=()=>'data/users/'+UID+'/profile';
+function markRO(err){if(err&&err.code==='invalid_argument'&&mode==='db'){canWrite=false;updateAuthUI();render()}}
+async function saveShift(j){
+  if(mode==='db'){const {id,...body}=j;try{await DB.doc('shifts/'+id).set(body)}catch(e){markRO(e);throw e}}
+  else{posted.push(j);store.set('posted',posted);render()}
+}
+async function delShift(id){
+  if(mode==='db'){try{await DB.doc('shifts/'+id).delete()}catch(e){markRO(e)}}
+  else{posted=posted.filter(j=>j.id!==id);res=res.filter(x=>x.jobId!==id);store.set('posted',posted);store.set('res',res);render()}
+}
+async function saveRes(r){
+  if(mode==='db'){try{await DB.doc('res/'+r.code).set(r)}catch(e){markRO(e);throw e}}
+  else{res.push(r);store.set('res',res)}
+}
+async function delRes(code){
+  if(mode==='db'){try{await DB.doc('res/'+code).delete()}catch(e){markRO(e)}}
+  else{res=res.filter(r=>r.code!==code);store.set('res',res);render()}
+}
+async function saveAccount(a){
+  if(mode==='db'){try{await DB.doc(aPath()).set(a)}catch(e){markRO(e);throw e}accounts=[a]}
+  else{const i=accounts.findIndex(x=>x.email===a.email);if(i<0)accounts.push(a);else accounts[i]=a;store.set('accounts',accounts)}
+}
+async function saveProfile(p){
+  const a=me();if(!a)return;
+  if(mode==='db'){try{await DB.doc(pPath()).set(p)}catch(e){markRO(e);throw e}}
+  profiles={...profiles,[a.email]:p};
+  if(mode!=='db')store.set('profiles',profiles);
+}
+function setSync(k){const el=$('sync');el.hidden=!k;el.dataset.t=k||'';el.textContent=k?t(k):''}
+async function goShared(){
+  try{
+    if(!window.claude||typeof window.claude.use!=='function')return;
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    try{const c=await u.can('data.write');if(c===false)canWrite=false}catch(e){}
+    DB=d;UID=id;mode='db';
+    posted=[];res=[];accounts=[];profiles={};
+    $('devnote').hidden=true;$('a-note').dataset.t='aNoteS';$('a-note').textContent=t('aNoteS');
+    setSync('syncLoad');
+    let timer=setTimeout(()=>setSync('syncFail'),10000);
+    const done=()=>{if(timer){clearTimeout(timer);timer=null;setSync('syncOk')}};
+    DB.collection('shifts').onSnapshot(s=>{
+      posted=s.docs.map(x=>cleanShift(x.id,x.data())).filter(j=>j&&j.date>=plus(-90));
+      if(!s.metadata.fromCache)done();render();
+    },()=>{if(timer){clearTimeout(timer);timer=null}setSync('syncFail')});
+    reviews=[];
+    DB.collection('reviews').onSnapshot(s=>{reviews=s.docs.map(x=>cleanReview(x.id,x.data())).filter(Boolean);render()},()=>{});
+    DB.collection('res').onSnapshot(s=>{res=s.docs.map(x=>cleanRes(x.id,x.data())).filter(Boolean);render()},()=>{});
+    DB.doc(aPath()).onSnapshot(s=>{
+      const a=s.exists?s.data():null;
+      accounts=a&&isStr(a.email)&&(a.role==='student'||a.role==='biz')?[{email:a.email,role:a.role,name:isStr(a.name)?a.name:'',org:isStr(a.org)?a.org:'',adult:!!a.adult,at:Number(a.at)||0}]:[];
+      profiles=accounts[0]&&dbProf?{[accounts[0].email]:dbProf}:{};
+      updateAuthUI();fillProfile();render();
+    },()=>{});
+    DB.doc(pPath()).onSnapshot(s=>{
+      dbProf=s.exists?{...s.data()}:null;const a=accounts[0];
+      profiles=a&&dbProf?{[a.email]:dbProf}:{};updateAuthUI();
+      if(!document.activeElement||!$('pf').contains(document.activeElement))fillProfile();
+    },()=>{});
+    updateAuthUI();render();
+  }catch(e){mode='local'}
+}
+
+/* sidebar */
+const okPhoto=x=>isStr(x)&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x)&&x.length<200000?x:'';
+const photoOf=()=>okPhoto(prof().photo);
+const fmtLong=ms=>{const d=new Date(ms);return d.getDate()+' '+t('mon')[d.getMonth()]+' '+d.getFullYear()};
+function renderSide(){
+  const a=me();
+  $('sb-guest').hidden=!!a;$('sb-user').hidden=!a;
+  const ph=a?photoOf():'';
+  $('sb-av').innerHTML=ph?`<img alt="" src="${esc(ph)}">`:esc(a?((a.name||a.email).trim().charAt(0).toUpperCase()||'?'):'?');
+  if(!a)return;
+  $('sb-name').textContent=a.name||a.email;
+  $('sb-role').textContent=t(a.role==='biz'?'roleBiz':'roleStudent')+(a.org?' · '+a.org:'');
+  $('sb-email').textContent=a.email;
+  $('sb-since').textContent=a.at?t('since',fmtLong(a.at)):'';
+  $('sb-photo').textContent=t(ph?'photoChange':'photoAdd');$('sb-photo-x').hidden=!ph;
+  $('sb-photo').disabled=RO();$('sb-del').hidden=RO();$('sb-edit').hidden=RO();
+  const all=jobs();
+  if(a.role==='student'){
+    const booked=myRes().map(r=>all.find(j=>j.id===r.jobId)).filter(Boolean);
+    const mine=booked.filter(j=>!isDone(j)),past=booked.filter(isDone).sort((x,y)=>(y.date+y.end).localeCompare(x.date+x.end));
+    const ym=iso(today).slice(0,7),sum=l=>l.reduce((s,j)=>s+j.pay,0);
+    $('sb-earn').innerHTML=`<b style="font-size:14px">${esc(t('earnH'))}</b>`+(past.length?`<div class="tot"><div><b>${esc(money(sum(past)))}</b><span>${esc(t('earned'))}</span></div><div><b>${esc(money(sum(past.filter(j=>j.date.slice(0,7)===ym))))}</b><span>${esc(t('thisMonth'))}</span></div></div><ul class="rvlist">${past.slice(0,5).map(j=>`<li><b>${esc(money(j.pay))}</b><span>${esc(tx(j.title))}</span><small>${esc(bizName(j))} · ${esc(fmtDate(j.date))}</small></li>`).join('')}</ul>`:`<p class="note">${esc(t('noEarn'))}</p>`);
+    $('sb-saved-n').textContent=savedIds().filter(id=>all.some(j=>j.id===id&&j.date>=iso(today))).length;
+    $('sb-stats').innerHTML=`<div><b>${mine.length}</b><span>${esc(t('stUpcoming'))}</span></div><div><b>${esc(money(mine.reduce((s,j)=>s+j.pay,0)))}</b><span>${esc(t('stEarn'))}</span></div>`;
+    $('sb-res-n').textContent=mine.length;
+  }else{
+    const mine=all.filter(isMine);
+    $('sb-stats').innerHTML=`<div><b>${mine.length}</b><span>${esc(t('stPosted'))}</span></div><div><b>${mine.reduce((s,j)=>s+mineCount(j.id),0)}</b><span>${esc(t('stBooked'))}</span></div>`;
+    $('sb-shifts-n').textContent=mine.length;
+  }
+  const k=whoKey(),rt=rateOf(k),about=reviews.filter(v=>v.about===k).sort((x,y)=>y.at-x.at).slice(0,3);
+  $('sb-rv').innerHTML=`<b style="font-size:14px">${esc(t('reviewsAbout'))}</b>`+(rt?`<div class="sum"><b>★ ${rt.avg.toFixed(1)}</b><span class="note">${esc(t('nReviews',rt.n))}</span></div><ul class="rvlist">${about.map(v=>`<li><span class="stars" aria-label="${esc(t('starN',v.stars))}">${starStr(v.stars)}</span>${v.text?`<span>${esc(v.text)}</span>`:''}<small>${esc(v.byName||'—')}${v.at?' · '+esc(fmtLong(v.at)):''}</small></li>`).join('')}</ul>`:`<p class="note">${esc(t('noReviews'))}</p>`);
+  $('sb-res').hidden=a.role!=='student';$('sb-saved').hidden=a.role!=='student';$('sb-earn').hidden=a.role!=='student';$('sb-shifts').hidden=a.role!=='biz';
+  $('sb-verif').textContent=t(a.role==='biz'?'verifBiz':'verifStu');
+}
+function shrink(file){return new Promise((ok,no)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const n=180,c=document.createElement('canvas');c.width=n;c.height=n;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,n,n);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.82))};
+  img.onerror=()=>{URL.revokeObjectURL(url);no(new Error('img'))};img.src=url;})}
+$('sb-photo').addEventListener('click',()=>$('sb-file').click());
+$('sb-file').addEventListener('change',async()=>{
+  const f=$('sb-file').files[0];$('sb-file').value='';if(!f)return;
+  if(!/^image\//.test(f.type)||f.size>15e6){$('sb-msg').textContent=t('photoBad');return}
+  try{const d=await shrink(f);await saveProfile({...prof(),photo:d});$('sb-msg').textContent='';updateAuthUI()}catch(e){$('sb-msg').textContent=e&&e.message==='img'?t('photoBad'):t('wFail')}
+});
+$('sb-photo-x').addEventListener('click',async()=>{const p={...prof()};delete p.photo;try{await saveProfile(p);updateAuthUI()}catch(e){$('sb-msg').textContent=t('wFail')}});
+$('sb-out').addEventListener('click',()=>$('a-out').click());
+const edlg=$('edlg'),xdlg=$('xdlg');
+const showD=d=>{if(d.showModal)d.showModal();else d.setAttribute('open','')};
+const hideD=d=>{if(d.close)d.close();else d.removeAttribute('open')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)hideD(b.closest('dialog'))});
+$('sb-edit').addEventListener('click',()=>{
+  const a=me();if(!a)return;const p=prof();
+  $('e-name').value=a.name||'';$('e-org').value=a.org||'';$('e-phone').value=p.phone||'';$('e-msg').textContent='';
+  const l=$('e-orgl');l.dataset.t=a.role==='biz'?'bizName':'uni';l.textContent=t(l.dataset.t);
+  showD(edlg);$('e-name').focus();
+});
+$('ef').addEventListener('submit',async e=>{
+  e.preventDefault();const a=me();if(!a)return;
+  const name=$('e-name').value.trim();if(!name){$('e-msg').textContent=t('pNeed');$('e-name').focus();return}
+  try{
+    await saveAccount({...a,name,org:$('e-org').value.trim()});
+    await saveProfile({...prof(),name,uni:a.role==='student'?$('e-org').value.trim():prof().uni,phone:$('e-phone').value.trim()});
+  }catch(err){$('e-msg').textContent=t('wFail');return}
+  hideD(edlg);fillProfile();if(a.role==='biz')$('j-biz').value=$('e-org').value.trim();updateAuthUI();render();
+  $('sb-msg').textContent=t('saved');
+});
+$('sb-del').addEventListener('click',()=>{const a=me();if(!a)return;$('x-text').textContent=t(a.role==='biz'?'delBiz':'delStu');$('x-msg').textContent='';showD(xdlg)});
+$('x-yes').addEventListener('click',async()=>{
+  const a=me();if(!a)return;const key=whoKey();$('x-yes').disabled=true;
+  try{
+    if(mode==='db'){
+      for(const r of res.filter(r=>r.who===key))await DB.doc('res/'+r.code).delete();
+      for(const j of posted.filter(j=>j.owner===key))await DB.doc('shifts/'+j.id).delete();
+      for(const v of reviews.filter(v=>v.by===key))await DB.doc('reviews/'+v.id).delete();
+      await DB.doc(pPath()).delete();await DB.doc(aPath()).delete();
+      accounts=[];profiles={};
+    }else{
+      res=res.filter(r=>r.who!==key);posted=posted.filter(j=>j.owner!==key);reviews=reviews.filter(v=>v.by!==key);store.set('reviews',reviews);
+      accounts=accounts.filter(x=>x.email!==a.email);const p={...profiles};delete p[a.email];profiles=p;
+      store.set('res',res);store.set('posted',posted);store.set('accounts',accounts);store.set('profiles',profiles);
+    }
+  }catch(e){markRO(e);$('x-msg').textContent=t('wFail');$('x-yes').disabled=false;return}
+  $('x-yes').disabled=false;session='';store.set('session','');hideD(xdlg);
+  $('jf').reset();$('j-date').value=plus(1);fillProfile();updateAuthUI();render();
+});
+
+/* sidebar drawer: always shown on wide screens, slides in from the left elsewhere */
+const sbEl=$('sb'),sbBtn=$('sb-open'),sbBack=$('sbback');
+const wide=()=>matchMedia('(min-width:1280px)').matches;
+function sbSet(open){sbEl.classList.toggle('open',open);sbBack.hidden=!open;sbBtn.setAttribute('aria-expanded',String(open));if(open){const f=sbEl.querySelector('button:not([hidden]),a');f&&f.focus()}}
+sbBtn.addEventListener('click',()=>sbSet(!sbEl.classList.contains('open')));
+sbBack.addEventListener('click',()=>{sbSet(false);sbBtn.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sbEl.classList.contains('open')&&!wide()){sbSet(false);sbBtn.focus()}});
+sbEl.addEventListener('click',e=>{if(!wide()&&e.target.closest('a,button[data-auth],#sb-edit,#sb-out,#sb-del,#sb-saved'))sbSet(false)});
+
+/* saved shifts */
+async function toggleSave(id){
+  if(RO())return;
+  if(!isStudent()){openAuth('up','student','whyStudent');return}
+  const cur=savedIds(),next=cur.includes(id)?cur.filter(x=>x!==id):cur.concat(id).slice(-100);
+  try{await saveProfile({...prof(),saved:next})}catch(e){return}
+  render();
+}
+$('sb-saved').addEventListener('click',()=>{savedOnly=true;render()});
+$('sv-all').addEventListener('click',()=>{savedOnly=false;render()});
+
+/* reviews */
+const rvdlg=$('rvdlg');let rv=null,rvStars=0;
+function drawStars(){$('rv-stars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" class="${n<=rvStars?'on':''}" aria-pressed="${n===rvStars?'true':'false'}" aria-label="${esc(t('starN',n))}">★</button>`).join('')}
+function openReview(jobId,about,name){
+  if(!me()||RO())return;
+  rv={jobId,about,name};const mv=myReview(jobId,about);
+  rvStars=mv?mv.stars:0;$('rv-text').value=mv?mv.text:'';$('rv-msg').textContent='';
+  $('rv-title').textContent=t('rateT',name);drawStars();showD(rvdlg);
+}
+$('rv-stars').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;rvStars=+b.dataset.s;drawStars();$('rv-stars').querySelector(`[data-s="${rvStars}"]`).focus()});
+$('rvf').addEventListener('submit',async e=>{
+  e.preventDefault();const a=me();if(!a||!rv)return;
+  if(!(rvStars>=1&&rvStars<=5)){$('rv-msg').textContent=t('pickStars');return}
+  const by=whoKey();
+  const v={id:hashId(by+'|'+rv.jobId+'|'+rv.about),about:rv.about,aboutName:String(rv.name).slice(0,80),by,byName:a.name||'',byRole:a.role,stars:rvStars,text:$('rv-text').value.trim().slice(0,300),jobId:rv.jobId,at:Date.now()};
+  try{await saveReview(v)}catch(err){$('rv-msg').textContent=t('wFail');return}
+  hideD(rvdlg);render();
+});
+
+/* accounts */
+const adlg=$('adlg');let aView='up';
+function setRole(r){adlg.querySelectorAll('input[name=role]').forEach(i=>i.checked=i.value===r);roleUI()}
+function roleUI(){const r=(adlg.querySelector('input[name=role]:checked')||{}).value||'student';const o=$('a-orgl');o.dataset.t=r==='biz'?'bizName':'uni';o.textContent=t(o.dataset.t);$('a-org').placeholder=r==='biz'?'':t('uniPh');$('a-18w').hidden=r!=='student';$('a-org').autocomplete=r==='biz'?'organization':'off'}
+function authView(v){
+  aView=v;const a=me();
+  $('a-tabs').hidden=v==='acc';$('af').hidden=v==='acc';$('a-acc').hidden=v!=='acc';
+  $('a-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
+  $('a-roles').hidden=v!=='up';$('a-upf').hidden=v!=='up';
+  $('a-title').textContent=t(v==='up'?'upH':v==='in'?'inH':'accH');
+  $('a-go').textContent=t(v==='up'?'create':'login');
+  $('a-go').disabled=RO()&&v==='up';
+  if(v==='acc'&&a)$('a-info').innerHTML=`<b>${esc(a.name)}</b><span>${esc(a.email)}</span><span>${esc(t('signedAs',t(a.role==='biz'?'roleBiz':'roleStudent')))}${a.org?' · '+esc(a.org):''}</span>`;
+  roleUI();
+}
+function openAuth(v,role,why){
+  $('a-msg').textContent='';
+  if(v!=='acc'&&RO())why='roNote';
+  const w=$('a-why');w.hidden=!why;w.dataset.t=why||'';w.textContent=why?t(why):'';
+  if(role)setRole(role);
+  authView(v);
+  if(adlg.showModal){if(!adlg.open)adlg.showModal()}else adlg.setAttribute('open','');
+  setTimeout(()=>{if(v!=='acc')$('a-email').focus()},0);
+}
+const closeAuth=()=>{if(adlg.close)adlg.close();else adlg.removeAttribute('open')};
+function updateAuthUI(){
+  const a=me();
+  $('acct').hidden=!!a;$('acct-in').hidden=!a;
+  if(a){const n=a.name||a.email;const ph=photoOf();$('chip').innerHTML=`${ph?`<img alt="" src="${esc(ph)}">`:`<i>${esc(n.trim().charAt(0).toUpperCase()||'?')}</i>`}<span>${esc(n)} · ${esc(t(a.role==='biz'?'roleBiz':'roleStudent'))}</span>`;$('chip').setAttribute('aria-label',n+', '+t(a.role==='biz'?'roleBiz':'roleStudent'))}
+  $('ro').hidden=!RO();
+  renderSide();
+  $('g-stu').hidden=isStudent();$('pf').hidden=!isStudent();
+  $('g-biz').hidden=isBiz();$('jf').hidden=!isBiz();
+  if(isBiz()&&!$('j-biz').value)$('j-biz').value=a.org||'';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-auth]');if(!b)return;e.preventDefault();openAuth(b.dataset.auth,b.dataset.role||'',b.dataset.role?(b.dataset.role==='biz'?'whyBiz':'whyStudent'):'')});
+$('chip').addEventListener('click',()=>openAuth('acc'));
+$('a-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('a-msg').textContent='';authView(b.dataset.v)}});
+$('a-x').addEventListener('click',closeAuth);
+adlg.addEventListener('change',e=>{if(e.target.name==='role')roleUI()});
+$('a-goto').addEventListener('click',closeAuth);
+$('a-out').addEventListener('click',()=>{savedOnly=false;session='';store.set('session','');closeAuth();$('jf').reset();$('j-date').value=plus(1);fillProfile();updateAuthUI();render()});
+$('af').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('a-email').value.trim().toLowerCase(),m=$('a-msg');
+  if(aView==='in'){
+    if(!validEmail(email)){m.textContent=t('aEmail');$('a-email').focus();return}
+    const a=accounts.find(x=>x.email===email);
+    if(!a){m.textContent=t('aNone');return}
+    session=email;
+  }else{
+    const name=$('a-name').value.trim(),role=(adlg.querySelector('input[name=role]:checked')||{}).value||'student';
+    if(!name||!validEmail(email)){m.textContent=t('aNeed');(name?$('a-email'):$('a-name')).focus();return}
+    if(accounts.some(x=>x.email===email)){m.textContent=t('aExists');return}
+    if(mode==='db'&&accounts.length){m.textContent=t('aOne',accounts[0].email);return}
+    if(role==='student'&&!$('a-18').checked){m.textContent=t('aAdult');$('a-18').focus();return}
+    try{await saveAccount({email,role,name,org:$('a-org').value.trim(),adult:role==='student',at:Date.now()})}catch(err){m.textContent=t('wFail');return}
+    session=email;
+  }
+  store.set('session',session);
+  $('af').reset();$('jf').reset();$('j-date').value=plus(1);
+  closeAuth();fillProfile();updateAuthUI();render();
+  const a=me();const target=$(a.role==='biz'?'post':'profile');
+  if(target)target.scrollIntoView({block:'start'});
+});
+
+accountsReady=true;
+applyLang();
+fillProfile();
+updateAuthUI();
+goShared();
+}
+</script>
+</body>
+</html>
