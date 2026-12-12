@@ -1,3 +1,5 @@
+<img src="assets/ishly-logo.svg" alt="Ishly" width="280">
+
 # Ishly
 
 Ishly is a student-shift marketplace for Tashkent: businesses post short paid shifts, and students find, save and reserve them. This repository holds the one-page website built by team Camelot for our MGMT401 pitch.
